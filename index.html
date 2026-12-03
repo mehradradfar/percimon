@@ -445,7 +445,7 @@ button.row:active,.rcell:active,.icell:active{background:var(--hl)}
 .wp-foot{font-size:12px;color:#8E8E93;margin-top:22px;text-align:center}
 
 /* v2.2: plan colour, airy settings, tab avatar, plans, app icons */
-.phone[data-tier="Silver"]{--tier:#8C9096}
+.phone[data-tier="none"]{--tier:var(--label3)}
 .phone[data-tier="Platinum"]{--tier:#66737F}
 .phone.dark[data-tier="Platinum"]{--tier:#AAB6C2}
 .phone[data-tier="Black"]{--tier:var(--label)}
@@ -468,6 +468,30 @@ button.row:active,.rcell:active,.icell:active{background:var(--hl)}
 .aicon.locked .ai{opacity:.9}
 .aicon .lk{position:absolute;top:-6px;left:calc(50% + 26px);width:24px;height:24px;border-radius:50%;background:var(--bg);box-shadow:0 1px 5px rgba(0,0,0,.2);display:grid;place-items:center;color:var(--label2)}
 .aicon small{font-size:11px;font-weight:400;color:var(--label2);margin-top:-6px}
+
+/* v2.3: plan cards, hexagon avatar */
+.hexav{display:block;flex:none;color:var(--label2)}
+.tb-item .hexav{margin-bottom:1px}
+.me .hexav{margin:-2px 0}
+.plans{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:4px 16px 30px;scrollbar-width:none}
+.plans::-webkit-scrollbar{display:none}
+.plans.v{flex-direction:column;overflow:visible;padding:2px 16px 26px}
+.plancard{flex:none;width:282px;border-radius:24px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;text-align:left;scroll-snap-align:start;position:relative;transition:transform .2s,box-shadow .25s}
+.plancard:active{transform:scale(.98)}
+.plans.v .plancard{width:100%}
+.pc-gold{background:linear-gradient(150deg,#F1E3BF,#B48D47);color:#3D2A0C}
+.pc-platinum{background:linear-gradient(150deg,#77838F,#262D35);color:#F3F6F8}
+.pc-black{background:linear-gradient(150deg,#2E2E30,#0B0B0C);color:#EFE3C6}
+.plancard.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--tint)}
+.pc-top{display:flex;justify-content:space-between;align-items:center}
+.pc-name{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.pc-cur{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:9px;box-shadow:inset 0 0 0 1px currentColor}
+.pc-price{font-family:var(--sfd);font-size:30px;line-height:34px;font-weight:700;letter-spacing:-.02em}
+.pc-price small{font-size:15px;font-weight:500;letter-spacing:0;opacity:.72}
+.pc-list{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:20px}
+.pc-list span{display:flex;gap:8px;align-items:flex-start}
+.pc-list svg{margin-top:2px;opacity:.85}
+.mhead .t1+.sec{max-width:300px}
 
 /* tab bar */
 #tabbar{position:absolute;left:14px;right:14px;bottom:calc(var(--hb) - 8px);height:64px;display:flex;gap:10px;z-index:20;transition:transform .45s var(--ease),opacity .3s}
@@ -686,11 +710,14 @@ const ITEMS={
  mcVilla:{k:'service',name:'Cap Ferrat villa for the weekend',eyebrow:'Stay',loc:'Cap Ferrat · 20 min',meta:'Sea view · 6 bedrooms',price:'€ 14,000 / night',img:'villa',inc:['Private chef','Boat transfer to Monaco','Daily housekeeping'],unit:'Nights',q:2}
 };
 const NEAR={Frankfurt:['car','fraChef','fraVilla'],Paris:['parShop','parChef','parCar'],Dubai:['dxbYacht','dxbVilla','dxbCar'],Monaco:['yacht','mcChef','mcVilla']};
-const TIER_ORDER=['Silver','Gold','Platinum','Black'];
-const PLANS={Silver:{label:'Free',perks:'Quotes within a day'},Gold:{label:'€ 2,400 a year',perks:'Priority replies, insured delivery, members-only events'},Platinum:{label:'€ 9,600 a year',perks:'A dedicated concierge, early access to drops'},Black:{label:'By invitation',perks:'Everything, arranged personally'}};
-const BENEFITS={Silver:[['bubble','Quotes within a day']],Gold:[['bubble','Replies within 15 minutes'],['shield','Insured delivery included'],['calendar','Members-only events']],Platinum:[['person','A dedicated concierge'],['bubble','Replies within 5 minutes'],['sparkles','Early access to drops'],['shield','Insured delivery included']],Black:[['sparkles','Everything, arranged personally']]};
-const TIER={get name(){return S.tier},get next(){const i=TIER_ORDER.indexOf(S.tier);return i>=0&&i<2?TIER_ORDER[i+1]:null},renews:'12 Jan 2027',since:'2026',no:'00412'};
-const ICONS={Default:{bg:'#FEF7F5',c0:'#E4572E',c1:'#89341C'},Silver:{bg:'linear-gradient(145deg,#F7F7F8,#C4C7CC)',c0:'#FFFFFF',c1:'#6E7279'},Gold:{bg:'linear-gradient(145deg,#EBD9AE,#A27C38)',c0:'#FFF7E2',c1:'#5A3E12'},Platinum:{bg:'linear-gradient(145deg,#5D6976,#232A32)',c0:'#FFFFFF',c1:'#DCE3EA'},Black:{bg:'linear-gradient(145deg,#2C2C2E,#0A0A0B)',c0:'#D2B27A',c1:'#EFE3C6'}};
+const TIER_ORDER=['Gold','Platinum','Black'];
+const PLANS={Gold:{price:'$1,000',services:['Elena, your personal concierge','Replies within 15 minutes','The collection and curated drops','Insured delivery on purchases','Members-only events']},
+ Platinum:{price:'$3,000',services:['Everything in Gold','A dedicated lifestyle manager','Replies within 5 minutes','Early access to drops','Two chauffeur transfers a year']},
+ Black:{price:'$10,000',services:['Everything in Platinum','A personal team, around the clock','Private jet and yacht desk','Off-market pieces','Bespoke experiences worldwide']}};
+const TIER={get name(){return S.tier},get next(){const i=TIER_ORDER.indexOf(S.tier);return i>=0&&i<2?TIER_ORDER[i+1]:null},get renews(){return S.renews},since:'2026',no:'00412'};
+const HEXC={Gold:['#EBD9AE','#A27C38','#3D2A0C'],Platinum:['#8794A1','#2C343D','#FFFFFF'],Black:['#3A3A3C','#0B0B0C','#E8D3A8']};
+const nextYear=()=>{const d=new Date();d.setFullYear(d.getFullYear()+1);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const ICONS={Default:{bg:'#FEF7F5',c0:'#E4572E',c1:'#89341C'},Gold:{bg:'linear-gradient(145deg,#EBD9AE,#A27C38)',c0:'#FFF7E2',c1:'#5A3E12'},Platinum:{bg:'linear-gradient(145deg,#5D6976,#232A32)',c0:'#FFFFFF',c1:'#DCE3EA'},Black:{bg:'linear-gradient(145deg,#2C2C2E,#0A0A0B)',c0:'#D2B27A',c1:'#EFE3C6'}};
 const KYC_LIMIT=10000;
 const eur=n=>'€ '+n.toLocaleString('en-US');
 const WATCHES=['nautilus','daytona','submariner','royaloak','aquanaut','code1159'];
@@ -741,7 +768,7 @@ function reset(){clearAll();S={returning:false,email:'',otp:['','','','','',''],
   noma:[{me:1,t:'Table for 4 at Noma, Friday around 8pm.',time:'Monday 09:14'},{t:"I'm checking with the restaurant now. I'll confirm by tonight."}]},
  unread:new Set(['elena','patek']),typing:null,ri:{},
  wl:'All',clothing:'M / 48',shoes:'EU 42',ring:'54',dietary:'Vegetarian',cuisine:'Japanese',favBrands:new Set(['Hermès']),notif:true,emailUp:false,
- loc:'Frankfurt',locOn:true,kyc:'none',kycFrom:'checkout',kycStep:0,tier:'Gold',appIcon:'Default'}}
+ loc:'Frankfurt',locOn:true,kyc:'none',kycFrom:'checkout',kycStep:0,tier:'Gold',renews:'12 Jan 2027',fresh:false,planSel:null,appIcon:'Default'}}
 reset();
 const firstName=()=>S.name||'Nadia';
 const initials=()=>(firstName()[0]||'N').toUpperCase()+'K';
@@ -775,7 +802,9 @@ const pcard=(id,wide)=>{const it=ITEMS[id];return `<div class="pcard${wide?' wca
 const switchEl=on=>`<span class="switch-ios ${on?'on':''}" aria-hidden="true"></span>`;
 const stepper=act=>`<span class="stepper"><button data-act="${act}" data-arg="-1" aria-label="Decrease">${ic('minus',18,'bold')}</button><button data-act="${act}" data-arg="1" aria-label="Increase">${ic('plus',18,'bold')}</button></span>`;
 const hero=(img,h=430)=>`<div class="phero" style="height:${h}px"><div class="bgi" style="${bgi(img)}"></div></div>`;
-const tierTag=()=>`<span class="tierb">${ic('hex',11,'fill')}${TIER.name}</span>`;
+const tierTag=()=>S.tier?`<span class="tierb">${ic('hex',11,'fill')}${S.tier}</span>`:'';
+function hexAv(sz,id){const c=HEXC[S.tier];return `<svg class="hexav" width="${sz}" height="${Math.round(sz*1.07)}" viewBox="0 0 30 32" aria-label="${S.tier?S.tier+' member':'No plan'}">${c?`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>`:''}<path d="M15 2.6 26.4 9.1v13.8L15 29.4 3.6 22.9V9.1z" fill="${c?`url(#${id})`:'none'}" stroke="${c?`url(#${id})`:'currentColor'}" stroke-width="${c?2.6:1.5}" stroke-linejoin="round"/><text x="15" y="19.4" text-anchor="middle" font-size="9" font-weight="700" fill="${c?c[2]:'currentColor'}">${initials()}</text></svg>`}
+const planCard=(k,o={})=>{const P=PLANS[k];return `<button class="plancard pc-${k.toLowerCase()}${o.sel?' sel':''}" data-act="pickPlan" data-arg="${k}"${o.sheet?' data-sheet="member"':''} aria-pressed="${!!o.sel}"><span class="pc-top"><span class="pc-name">${ic('hex',12,'fill')}${k}</span>${o.cur?'<span class="pc-cur">Your plan</span>':''}</span><span class="pc-price">${P.price}<small> / year</small></span><span class="pc-list">${P.services.map(x=>`<span>${ic('check',15,'bold')}${x}</span>`).join('')}</span></button>`};
 const tierBadge=()=>`<button class="tierb" data-sheet="member" aria-label="${TIER.name} member">${ic('hex',11,'fill')}${TIER.name}</button>`;
 const authBtn=(k,l,a)=>`<button class="btn auth ${k}" ${a}><img class="lg" src="img/${k}.svg" alt="">${l}</button>`;
 function rstat(id){
@@ -824,10 +853,11 @@ home:()=>{const a=activeReqs(),list=[...a.att,...a.prog],need=a.att.length;
  const nearMe=S.locOn&&S.loc==='Frankfurt';
  return {large:true,title:'Discover',eyebrow:dateLine(),tierEyebrow:true,tab:'home',
  body:`<button class="searchbar" data-go="search">${ic('search',18)}<span>Watches, stays, chefs</span></button>
- <div class="shead"><h3>Your requests</h3><button data-tab="requests">See All</button></div>
- ${group(list.slice(0,3).map(rcell),{foot:need?`${need} need${need>1?'':'s'} your reply · ${list.length} active in total`:`${list.length} active`})}
+ ${!S.tier?`<div class="shead"><h3>Choose your plan</h3></div><p class="shsub">Membership unlocks Elena and the collection. Billed yearly.</p><div class="plans">${TIER_ORDER.map(k=>planCard(k,{sheet:1})).join('')}</div>`:''}
+ ${S.fresh?'':`<div class="shead"><h3>Your requests</h3><button data-tab="requests">See All</button></div>
+ ${group(list.slice(0,3).map(rcell),{foot:need?`${need} need${need>1?'':'s'} your reply · ${list.length} active in total`:`${list.length} active`})}`}
  <div class="today" ${TAP} data-item="chalet" data-go="service" style="${bgi('chalet')}"><div class="tp"><p>Curated collection</p><h2>Winter in Gstaad</h2></div><p class="bt">Chalets, private ski guides and après dining, arranged end to end.</p></div>
- <button class="askcard" data-sheet="ask"><span class="av" style="${bgi('concierge')}"></span><span class="tx"><span class="hl" style="display:block">Can't find it? Ask Elena</span><span class="fn sec"><span class="gold">Gold priority</span> · replies in 15 minutes</span></span><span class="chev">${ic('chevR',18,'bold')}</span></button>
+ <button class="askcard" data-sheet="ask"><span class="av" style="${bgi('concierge')}"></span><span class="tx"><span class="hl" style="display:block">Can't find it? Ask Elena</span><span class="fn sec">${S.tier?`<span class="gold">${S.tier} priority</span> · replies in 15 minutes`:'Usually replies in 15 minutes'}</span></span><span class="chev">${ic('chevR',18,'bold')}</span></button>
  <div class="shead"><h3>Browse</h3></div>
  <div class="shelf">${[['Watches','watch-steel','data-go="watches"'],['Stays','chalet','data-item="chalet" data-go="service"'],['Dining','chef','data-item="chef" data-go="service"'],['Transport','car','data-item="car" data-go="service"'],['Events','yacht','data-item="yacht" data-go="event"']].map(([l,k,a])=>`<button class="cat" ${a}><span class="im" style="${bgi(k)}"></span>${l}</button>`).join('')}</div>
  <div class="shead"><h3>Exclusive drops</h3><button data-go="watches">See All</button></div>
@@ -886,7 +916,7 @@ request:()=>{const id=S.req,r=reqData(id),s=rstat(id);let card='';
 
 inbox:()=>({large:true,title:'Messages',tierEyebrow:true,tab:'inbox',right:`<button class="gbtn" data-sheet="ask" aria-label="New request">${ic('compose',20)}</button>`,
  body:`<label class="searchbar" for="iq">${ic('search',18)}<input id="iq" placeholder="Search" autocomplete="off"></label>
- <div>${['elena','patek','gstaad','noma'].map(k=>{const t=TH[k],m=S.threads[k],last=[...m].reverse().find(x=>x.t)||{t:''};return `<button class="icell ${S.unread.has(k)?'unread':''}" data-act="thread" data-arg="${k}" data-go="conversation"><span class="ud"></span><span class="av" style="${bgi(t.img)}"></span><span class="tx"><span class="tp"><span class="nm">${k==='elena'?'Elena · <span class="gold">Gold concierge</span>':t.name}</span><span class="tm">${S.typing===k?'now':t.time}${ic('chevR',13,'bold')}</span></span><span class="pv">${S.typing===k?'Elena is typing…':(last.me?'You: ':'')+esc(last.t)}</span></span></button>`}).join('')}</div>`}),
+ <div>${['elena','patek','gstaad','noma'].map(k=>{const t=TH[k],m=S.threads[k],last=[...m].reverse().find(x=>x.t)||{t:''};return `<button class="icell ${S.unread.has(k)?'unread':''}" data-act="thread" data-arg="${k}" data-go="conversation"><span class="ud"></span><span class="av" style="${bgi(t.img)}"></span><span class="tx"><span class="tp"><span class="nm">${k==='elena'?(S.tier?`Elena · <span class="gold">${S.tier} concierge</span>`:'Elena · Concierge'):t.name}</span><span class="tm">${S.typing===k?'now':t.time}${ic('chevR',13,'bold')}</span></span><span class="pv">${S.typing===k?'Elena is typing…':(last.me?'You: ':'')+esc(last.t)}</span></span></button>`}).join('')}</div>`}),
 
 conversation:()=>{const k=S.thread,t=TH[k],m=S.threads[k];let prev=null,html='';
  m.forEach((x,i)=>{const nx=m[i+1];if(x.time)html+=`<p class="mtime"><b>${x.time.split(' ')[0]}</b> ${x.time.split(' ').slice(1).join(' ')}</p>`;
@@ -894,15 +924,14 @@ conversation:()=>{const k=S.thread,t=TH[k],m=S.threads[k];let prev=null,html='';
   const who=x.me?'me':'them',tail=!nx||!!nx.me!==!!x.me||nx.quote||nx.time;html+=`<div class="bub ${who}${tail?' tail':''}${prev&&prev!==who?' gap':''}">${esc(x.t)}</div>`;prev=who});
  const lastMe=m.length&&m[m.length-1].me;if(lastMe&&S.typing!==k)html+=`<p class="delivered">Delivered</p>`;if(S.typing===k)html+=`<div class="typing" aria-label="Elena is typing"><i></i><i></i><i></i></div>`;
  return {tallnav:true,composer:true,title:`<div class="cnav"><span class="av" style="${bgi('concierge')}"></span><p>Elena ${ic('chevR',10,'bold')}</p></div>`,right:`<button class="gbtn" ${NOT('Calling')} aria-label="Call Elena">${ic('phone',19)}</button>`,
- body:`<div class="msgs"><p class="prio">${ic('hex',10,'fill')}${TIER.name} priority line</p>${t.ctx?`<p class="ctx">${t.ctx}</p>`:''}${html}</div>`,
+ body:`<div class="msgs">${S.tier?`<p class="prio">${ic('hex',10,'fill')}${S.tier} priority line</p>`:''}${t.ctx?`<p class="ctx">${t.ctx}</p>`:''}${html}</div>`,
  bottom:`<div class="quick">${(QUICK[k]||[]).map(q=>`<button class="chip" data-act="quick" data-arg="${esc(q)}">${q}</button>`).join('')}</div><div class="composer"><button class="plus" ${NOT('Attachments')} aria-label="Attach">${ic('plus',20,'bold')}</button><label class="fld" for="msg"><input id="msg" placeholder="Message" autocomplete="off" aria-label="Message"><button class="send" data-act="send" aria-label="Send">${ic('arrowUp',18,'bold')}</button></label></div>`,bottomCol:true,
  mount:(el,again)=>{S.unread.delete(k);const sc=el.querySelector('.scroll');if(sc)sc.scrollTop=sc.scrollHeight}}},
 
 profile:()=>({large:true,title:'Profile',tab:'profile',grouped:true,airy:true,
- body:`<button class="tierbar" data-sheet="member"><span class="tb-top">${tierTag()}<span class="tb-txt">Renews ${TIER.renews}</span>${TIER.next?'<span class="tb-up">Upgrade</span>':''}<span class="chev">${ic('chevR',16,'bold')}</span></span></button>
- ${group([`<button class="row me" ${NOT('Account details')}><span class="av">${initials()}</span><span class="lab"><span class="hl" style="display:block;font-size:20px">${esc(firstName())} Karimi</span><small>nadia@email.com · Account</small></span><span class="chev">${ic('chevR',16,'bold')}</span></button>`])}
- <div class="pass" ${TAP} ${NOT('Adding the membership pass to Wallet')}><div class="pt"><span class="wm">${logo(true)}PERSIMON</span><span class="tier">${TIER.name.toUpperCase()}</span></div><div class="pb"><div><small>Member</small><b>${esc(firstName())} Karimi</b></div><div><small>No.</small><b class="num">00412</b></div><div><small>Since</small><b>2026</b></div></div></div>
- ${group([row('Plan',{ic:'sparkles',val:TIER.name,chev:1,a:'data-sheet="member"'}),row('App icon',{ic:'layers',val:S.appIcon==='Default'?'Persimon':S.appIcon,chev:1,a:'data-sheet="appicon"'})],{head:'Membership'})}
+ body:`${S.tier?`<button class="tierbar" data-sheet="member"><span class="tb-top">${tierTag()}<span class="tb-txt">Renews ${S.renews}</span>${TIER.next?'<span class="tb-up">Upgrade</span>':''}<span class="chev">${ic('chevR',16,'bold')}</span></span></button>`:`<button class="tierbar" data-sheet="member"><span class="tb-top"><span class="tb-txt">No plan yet</span><span class="tb-up">Choose a plan</span><span class="chev">${ic('chevR',16,'bold')}</span></span></button>`}
+ ${group([`<button class="row me" ${NOT('Account details')}>${hexAv(56,'hxp')}<span class="lab"><span class="hl" style="display:block;font-size:20px">${esc(firstName())} Karimi</span><small>nadia@email.com · Account</small></span><span class="chev">${ic('chevR',16,'bold')}</span></button>`])}
+ ${group([row('Plan',{ic:'sparkles',val:S.tier||'None',chev:1,a:'data-sheet="member"'}),row('App icon',{ic:'layers',val:S.appIcon==='Default'?'Persimon':S.appIcon,chev:1,a:'data-sheet="appicon"'})],{head:'Membership'})}
  ${group([row('Wishlist',{ic:'heart',bg:'#E4572E',val:S.saved.size,chev:1,a:'data-go="wishlist"'}),row('Preferences',{ic:'sliders',bg:'#8E8E93',chev:1,a:'data-go="preferences"'})],{head:'Your collection'})}
  ${group([row('Addresses',{ic:'house',bg:'#89341C',val:'2',chev:1,a:NOT('Addresses')}),row('Payment',{ic:'card',bg:'#34C759',val:'Visa •••• 4417',chev:1,a:NOT('Payment methods')})],{head:'Account'})}
  ${group([row('Identity verification',{ic:'shield',val:S.kyc==='verified'?'<span class="tone-green">Verified</span>':'Not verified',chev:1,a:'data-act="kycFromProfile"'})],{head:'Security',foot:`Needed once for purchases over ${eur(KYC_LIMIT)}.`})}
@@ -929,7 +958,7 @@ hello:()=>({noNav:true,plain:true,body:`<div class="hello"><span class="av" styl
 
 reqsheet:()=>{const it=ITEMS[S.item]||ITEMS.nautilus,svc=it.k==='service',q=S.qty[S.item]||it.q;
  return {title:'Request',body:`<div class="itemrow"><span class="th" style="${bgi(it.img)}"></span><div><p class="hl">${it.name}</p><p class="fn sec">${it.brand||it.eyebrow+' · '+it.loc} · ${it.price}</p></div></div>
- ${group(svc?[mrow('Date','bdate'),row(it.unit,{val:q,right:stepper('qty')})]:[mrow('Deliver to','deliver')],{head:svc?'Booking':'Delivery',foot:svc?'':`Insured delivery is included with ${TIER.name}.`})}
+ ${group(svc?[mrow('Date','bdate'),row(it.unit,{val:q,right:stepper('qty')})]:[mrow('Deliver to','deliver')],{head:svc?'Booking':'Delivery',foot:svc||!S.tier?'':`Insured delivery is included with ${S.tier}.`})}
  ${group([mrow('Budget','budget')])}
  ${group([`<div class="cellpad"><textarea class="cellin" id="note" rows="3" placeholder="Anything Elena should know? (optional)" aria-label="Note to Elena">${esc(S.note)}</textarea></div>`],{head:'Note to Elena',foot:'You only pay once you accept a quote.'})}`,
  bottom:btn(`${ic('arrowUp',19,'bold')}Send to Elena`,'filled','data-act="sendReq"')}},
@@ -938,25 +967,27 @@ ask:()=>({title:'New Request',right:`<button class="nbtn bold" id="askSend" data
  body:`${group([`<div class="cellpad"><textarea class="cellin" id="askText" rows="5" placeholder="What can Elena arrange for you?" aria-label="Your request">${esc(S.ask.text)}</textarea></div>`])}
  <div class="chips" style="margin:-14px 0 26px">${['A table for tonight','A weekend away','A gift for someone','A car to the airport'].map(t=>`<button class="chip" data-act="askSuggest" data-arg="${t}">${t}</button>`).join('')}</div>
  ${group([mrow('Category','askcat',{ic:'sparkles',bg:'#89341C'}),mrow('Budget','budget',{ic:'card',bg:'#34C759'}),mrow('When','when',{ic:'calendar',bg:'#E4572E'}),mrow('Where','where',{ic:'pin',bg:'#5E5CE6'})])}
- ${group([row('Add photos or links',{ic:'photo',bg:'#8E8E93',chev:1,a:NOT('The photo picker')})],{foot:`As a ${TIER.name} member, Elena replies within 15 minutes.`})}`,
+ ${group([row('Add photos or links',{ic:'photo',bg:'#8E8E93',chev:1,a:NOT('The photo picker')})],{foot:S.tier?`As a ${S.tier} member, you get priority replies from Elena.`:'Elena usually replies within 15 minutes.'})}`,
  mount:(el,again)=>{if(!again){const t=el.querySelector('#askText');if(t)setTimeout(()=>t.focus({preventScroll:true}),520)}}}),
 
 checkout:()=>{const dep=S.pay==='deposit';
  return {title:'Checkout',body:`<div class="itemrow"><span class="th" style="${bgi('watch-steel')}"></span><div><p class="hl">Nautilus 5711/1A</p><p class="fn sec">Patek Philippe · Quote PR-2038</p></div></div>
  <div class="segwrap">${seg([['Pay in full','full'],['30% deposit','deposit']],S.pay,'payMode')}</div>
  ${group([mrow('Deliver to','deliver',{ic:'house',bg:'#89341C'}),mrow('Delivery','ddate',{ic:'calendar',bg:'#E4572E'}),mrow('Pay with','card',{ic:'card',bg:'#34C759'})])}
- ${group([row('Subtotal',{val:'€ 142,000'}),row('Insured delivery',{val:`<span class="gold">Included with ${TIER.name}</span>`}),...(dep?[row('Due on delivery',{val:'€ 99,400'}),row('<b>Due today</b>',{val:'<b style="color:var(--label)">€ 42,600</b>'})]:[row('<b>Total</b>',{val:'<b style="color:var(--label)">€ 142,000</b>'})])],{foot:'Deposits are refundable for 48 hours.'})}
+ ${group([row('Subtotal',{val:'€ 142,000'}),row('Insured delivery',{val:`<span class="gold">Included with ${S.tier||'your plan'}</span>`}),...(dep?[row('Due on delivery',{val:'€ 99,400'}),row('<b>Due today</b>',{val:'<b style="color:var(--label)">€ 42,600</b>'})]:[row('<b>Total</b>',{val:'<b style="color:var(--label)">€ 142,000</b>'})])],{foot:'Deposits are refundable for 48 hours.'})}
  ${group([row('Identity check',{ic:'shield',sub:`Needed once for purchases over ${eur(KYC_LIMIT)}`,val:S.kyc==='verified'?'<span class="tone-green">Verified</span>':'Before paying'})])}`,
  bottom:btn(`Pay ${dep?'€ 42,600':'€ 142,000'}`,'filled','id="payBtn" data-act="pay"')}},
 
-member:()=>{const cur=TIER.name,nx=TIER.next;return {title:'Membership',plain:true,airy:true,left:'',right:'<button class="nbtn bold" data-close>Done</button>',body:`<div class="mhead"><span class="mhex">${ic('hex',44,'fill')}</span><h1 class="t1">${cur}</h1><p class="sec">${PLANS[cur].label} · renews ${TIER.renews}</p></div>
- ${group(BENEFITS[cur].map(([i,t])=>row(t,{ic:i})),{head:'Your benefits'})}
- ${group(TIER_ORDER.map(n=>row(n===cur?`${n} <span class="lvl-now">· Your plan</span>`:n,{cls:'plan',sub:PLANS[n].perks,right:`<span class="pr">${PLANS[n].label}</span>`})),{head:'Plans'})}
- ${group([row('Manage subscription',{cls:'action',a:NOT('Subscription settings')})],{foot:'Billed yearly. Your plan only changes when you change it, not with what you spend.'})}`,
- bottom:nx?btn(`Upgrade to ${nx} · ${PLANS[nx].label}`,'filled','data-act="upgrade"'):''}},
+member:()=>{const cur=S.tier,rk=k=>TIER_ORDER.indexOf(k),sel=S.planSel||(cur?(TIER.next||cur):'Gold');
+ let bottom='';if(!cur)bottom=btn(`Join ${sel} · ${PLANS[sel].price} a year`,'filled','data-act="join"');else if(rk(sel)>rk(cur))bottom=btn(`Upgrade to ${sel} · ${PLANS[sel].price} a year`,'filled','data-act="upgrade"');else if(rk(sel)<rk(cur))bottom=btn(`Switch to ${sel} at renewal`,'gray','data-act="downgrade"');
+ return {title:cur?'Membership':'Choose a plan',plain:true,airy:true,left:cur?'':undefined,right:cur?'<button class="nbtn bold" data-close>Done</button>':'',
+ body:`${cur?`<div class="mhead"><span class="mhex">${ic('hex',40,'fill')}</span><h1 class="t1">${cur}</h1><p class="sec">${PLANS[cur].price} a year · renews ${S.renews}</p></div>`:`<div class="mhead"><h1 class="t1">Choose your plan</h1><p class="sec">Every plan includes Elena, your personal concierge.</p></div>`}
+ <div class="plans v">${TIER_ORDER.map(k=>planCard(k,{sel:k===sel,cur:k===cur})).join('')}</div>
+ ${cur?group([row('Manage subscription',{cls:'action',a:NOT('Subscription settings')})],{foot:'Billed yearly in USD. Your plan only changes when you change it, not with what you spend.'}):'<p class="gfoot c" style="padding:0 30px 24px">Billed yearly in USD. Cancel any time.</p>'}`,
+ bottom}},
 
 appicon:()=>({title:'App Icon',plain:true,left:'',right:'<button class="nbtn bold" data-close>Done</button>',body:`<p class="lead c" style="padding:0 34px 20px;margin:0">Choose how Persimon looks on your Home Screen. Icons unlock with your plan.</p>
- <div class="icongrid">${['Default',...TIER_ORDER].map(k=>{const lock=k!=='Default'&&TIER_ORDER.indexOf(k)>TIER_ORDER.indexOf(S.tier),I=ICONS[k];return `<button class="aicon ${S.appIcon===k?'sel':''} ${lock?'locked':''}" ${lock?`data-toast="${k==='Black'?'Black is by invitation':'Included with '+k}"`:`data-act="setIcon" data-arg="${k}"`} aria-label="${k==='Default'?'Persimon':k} icon"><span class="ai" style="background:${I.bg}">${hexSvg(I.c0,I.c1)}</span>${lock?`<span class="lk">${ic('lock',13,'bold')}</span>`:''}${k==='Default'?'Persimon':k}${lock?`<small>${k==='Black'?'By invitation':k+' plan'}</small>`:''}</button>`}).join('')}</div>`}),
+ <div class="icongrid">${['Default',...TIER_ORDER].map(k=>{const lock=k!=='Default'&&TIER_ORDER.indexOf(k)>TIER_ORDER.indexOf(S.tier),I=ICONS[k];return `<button class="aicon ${S.appIcon===k?'sel':''} ${lock?'locked':''}" ${lock?`data-toast="Included with ${k}"`:`data-act="setIcon" data-arg="${k}"`} aria-label="${k==='Default'?'Persimon':k} icon"><span class="ai" style="background:${I.bg}">${hexSvg(I.c0,I.c1)}</span>${lock?`<span class="lk">${ic('lock',13,'bold')}</span>`:''}${k==='Default'?'Persimon':k}${lock?`<small>${k} plan</small>`:''}</button>`}).join('')}</div>`}),
 
 kyc:()=>({title:'',plain:true,left:'<button class="nbtn" data-act="kycBack">Cancel</button>',body:`<div class="hello kyc"><span class="kic">${ic('shield',36)}</span><h1 class="t1 c">Verify your identity</h1>
  <p class="lead">Purchases over ${eur(KYC_LIMIT)} need a one-time identity check. It takes about three minutes on our verification partner's secure page.</p>
@@ -996,7 +1027,7 @@ function buildScreen(id,hasBack){
  if(d.tab)el.classList.add('has-tab');if(d.bottom)el.classList.add(d.composer?'has-composer':'has-bottom');if(d.nav===false)el.classList.add('no-nav');
  if(d.raw){el.innerHTML=d.body}
  else{const nav=d.nav===false?'':`<header class="nav"><div class="nav-l">${d.left!==undefined?d.left:(hasBack?backBtn():'')}</div><div class="nav-t">${d.title||''}</div><div class="nav-r">${d.right||''}</div></header>`;
-  const eb=d.tierEyebrow?`<button class="tiere" data-sheet="member">${ic('hex',10,'fill')}${TIER.name} member</button>${d.eyebrow?' · '+d.eyebrow:''}`:d.eyebrow;
+  const eb=d.tierEyebrow&&S.tier?`<button class="tiere" data-sheet="member">${ic('hex',10,'fill')}${TIER.name} member</button>${d.eyebrow?' · '+d.eyebrow:''}`:d.eyebrow;
   const lt=d.large?`<div class="lt-wrap"><div>${eb?`<p class="eyebrow">${eb}</p>`:''}<h1 class="lt">${d.title}</h1></div>${d.ltRight||''}</div>`:'';
   el.innerHTML=`${nav}<div class="scroll">${lt}${d.body}</div>${d.bottom?`<div class="bottombar${d.bottomCol?' col':''}">${d.bottom}</div>`:''}`;
   const sc=el.querySelector('.scroll'),th=d.hero?290:(d.large?40:2),bg=el.querySelector('.phero .bgi');
@@ -1004,13 +1035,13 @@ function buildScreen(id,hasBack){
  el.querySelectorAll('img.lg').forEach(i=>{i.addEventListener('load',()=>i.classList.add('ok'));i.addEventListener('error',()=>i.remove())});
  el._d=d;return el}
 
-function chrome(){phone.dataset.tier=S.tier;const el=curEl(),d=(el&&el._d)||{};
+function chrome(){phone.dataset.tier=S.tier||'none';const el=curEl(),d=(el&&el._d)||{};
  const light=!sheetId&&(d.lightAlways||(d.light&&el&&!el.classList.contains('scrolled')));
  sbar.classList.toggle('light',!!light);homebar.classList.toggle('light',!!d.lightAlways&&!sheetId);
  tabbar.classList.toggle('hide',!d.tab);if(d.tab)renderTabbar(hist.length&&rootTab?rootTab:d.tab)}
 const TABS=[['home','Discover','compass'],['requests','Requests','checklist'],['inbox','Messages','bubble'],['profile','Profile','person']];
 function renderTabbar(a){const badge=id=>{const n=id==='requests'?S.reqBadge:id==='inbox'?S.unread.size:0;return n?`<span class="badge">${n}</span>`:''};
- tabbar.innerHTML=`<div class="tb-main">${TABS.map(([id,l,i])=>`<button class="tb-item ${a===id?'on':''}" data-tab="${id}" aria-current="${a===id?'page':'false'}">${id==='profile'?`<span class="tabav" aria-label="${TIER.name} member">${initials()}</span>`:ic(i,25,a===id?'bold':'')}<span>${l}</span>${badge(id)}</button>`).join('')}</div><button class="tb-ask" data-sheet="ask" aria-label="New request">${ic('plus',28,'bold')}</button>`}
+ tabbar.innerHTML=`<div class="tb-main">${TABS.map(([id,l,i])=>`<button class="tb-item ${a===id?'on':''}" data-tab="${id}" aria-current="${a===id?'page':'false'}">${id==='profile'?hexAv(28,'hxt'):ic(i,25,a===id?'bold':'')}<span>${l}</span>${badge(id)}</button>`).join('')}</div><button class="tb-ask" data-sheet="ask" aria-label="New request">${ic('plus',28,'bold')}</button>`}
 
 function show(id,mode='none'){
  clearTimeout(TM.resend);clearInterval(TM.resend);closeMenu();if(splashAnim){splashAnim.destroy();splashAnim=null}
@@ -1034,7 +1065,7 @@ function refresh(){const old=curEl();if(!old)return;const ae=document.activeElem
 
 function openSheet(id){closeMenu();sheetId=id;renderSheet(false);sheetEl.offsetWidth;sheetLayer.classList.add('open');phone.classList.add('sheet-open');chrome();updateSide();setHash()}
 function renderSheet(keep){const d=SH[sheetId]();const sc=keep&&sheetEl.querySelector('.sscroll'),top=sc?sc.scrollTop:0;
- sheetEl.className='sheet'+(d.plain?' plain':'')+(d.web?' web':'')+(d.airy?' airy':'');phone.dataset.tier=S.tier;
+ sheetEl.className='sheet'+(d.plain?' plain':'')+(d.web?' web':'')+(d.airy?' airy':'');phone.dataset.tier=S.tier||'none';
  sheetEl.innerHTML=`<div class="grabzone"><div class="grab"></div>${d.noNav?'':`<div class="snav"><div class="nav-l">${d.left!==undefined?d.left:'<button class="nbtn" data-close>Cancel</button>'}</div><div class="nav-t">${d.title||''}</div><div class="nav-r">${d.right||''}</div></div>`}</div><div class="sscroll">${d.body}</div>${d.bottom?`<div class="sbottom">${d.bottom}</div>`:''}`;
  if(keep){const s2=sheetEl.querySelector('.sscroll');if(s2)s2.scrollTop=top}if(d.mount)d.mount(sheetEl,keep)}
 function swapSheet(id){sheetId=id;renderSheet(false);const c=sheetEl.querySelector('.sscroll');if(c&&!REDUCED&&c.animate)c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});chrome();updateSide();setHash()}
@@ -1088,7 +1119,7 @@ const ACT={
  autofill:()=>{'482915'.split('').forEach((c,i)=>later('af'+i,70*i,()=>{S.otp[i]=c;const x=document.getElementById('otp'+i);if(x)x.value=c;if(i===5)verify()}));return 'stop'},
  resend:()=>{island('New code sent');const el=curEl();if(el)startResend(el);return 'stop'},
  interest:a=>{S.interests.has(a)?S.interests.delete(a):S.interests.add(a)},
- finishSetup:()=>{S.name=S.fname.trim()||'Nadia';show('locate','none');return 'stop'},
+ finishSetup:()=>{S.name=S.fname.trim()||'Nadia';S.tier=null;S.fresh=true;S.planSel=null;show('locate','none');return 'stop'},
  brand:a=>{S.brand=a},
  save:()=>{const id=S.item;if(S.saved.has(id)){S.saved.delete(id);island('Removed from Wishlist','heart')}else{S.saved.add(id);island('Saved to Wishlist','heart')}},
  qty:a=>{const it=ITEMS[S.item];const v=(S.qty[S.item]||it.q)+(+a);S.qty[S.item]=Math.min(14,Math.max(1,v))},
@@ -1113,7 +1144,10 @@ const ACT={
  kycStart:()=>{S.kycStep=1;renderSheet(true);later('k1',1100,()=>{S.kycStep=2;if(sheetId==='kycweb')renderSheet(true);later('k2',1100,()=>{S.kycStep=3;if(sheetId==='kycweb')renderSheet(true);later('k3',1000,()=>{S.kycStep=4;if(sheetId==='kycweb')renderSheet(true)})})});return 'stop'},
  kycDone:()=>{clearTimeout(TM.k1);clearTimeout(TM.k2);clearTimeout(TM.k3);const ok=S.kycStep>=4;if(ok)S.kyc='verified';
   if(S.kycFrom==='checkout'){swapSheet('checkout');if(ok)island('Identity verified','shield')}else{closeSheet();refresh();if(ok)island('Identity verified','shield')}return 'stop'},
- upgrade:()=>{const nx=TIER.next;if(!nx)return 'stop';actionSheet(`Upgrade to ${nx} for ${PLANS[nx].label}? You pay the prorated difference today.`,[{l:`Upgrade to ${nx}`,f:()=>hud('Upgrading…','Welcome to '+nx,()=>{S.tier=nx;if(sheetId)renderSheet(true);refresh();chrome()})}]);return 'stop'},
+ pickPlan:a=>{S.planSel=a;if(sheetId==='member'){renderSheet(true);const c=sheetEl.querySelector('.plancard.sel');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',behavior:REDUCED?'auto':'smooth'});return 'stop'}},
+ join:()=>{const k=S.planSel||'Gold',r=nextYear();actionSheet(`Join ${k} for ${PLANS[k].price} a year? You're billed today and it renews on ${r}.`,[{l:`Join ${k} · ${PLANS[k].price}`,f:()=>hud('Processing…','Welcome to '+k,()=>{S.tier=k;S.renews=r;S.planSel=null;closeSheet();refresh();chrome();island(`You're a ${k} member`,'sparkles')})}]);return 'stop'},
+ upgrade:()=>{const k=S.planSel&&TIER_ORDER.indexOf(S.planSel)>TIER_ORDER.indexOf(S.tier)?S.planSel:TIER.next;if(!k)return 'stop';actionSheet(`Upgrade to ${k} for ${PLANS[k].price} a year? You pay the prorated difference today.`,[{l:`Upgrade to ${k}`,f:()=>hud('Upgrading…','Welcome to '+k,()=>{S.tier=k;S.planSel=null;if(sheetId)renderSheet(true);refresh();chrome()})}]);return 'stop'},
+ downgrade:()=>{island(`Switches to ${S.planSel} on ${S.renews}`,'calendar');return 'stop'},
  setIcon:a=>{if(S.appIcon===a)return 'stop';S.appIcon=a;renderSheet(true);sysAlert('You have changed the icon for “Persimon”.');return 'stop'},
  thread:a=>{S.thread=a},
  quick:a=>{sendMsg(a);return 'stop'},
@@ -1194,7 +1228,7 @@ function startSplash(el){const box=el.querySelector('#lottie'),next=()=>{if(cur=
 const OTP6=['4','8','2','9','1','5'];
 const STATES={
  locate:[['System prompt',s=>{},s=>true]],
- home:[['Near you · Frankfurt',s=>{s.loc='Frankfurt';s.locOn=true},s=>s.locOn&&s.loc==='Frankfurt'],['City: Paris',s=>{s.loc='Paris';s.locOn=true},s=>s.locOn&&s.loc==='Paris'],['Location off',s=>{s.loc='Frankfurt';s.locOn=false},s=>!s.locOn]],
+ home:[['Gold member',s=>{s.tier='Gold';s.fresh=false},s=>!!s.tier&&!s.fresh],['New member · choose a plan',s=>{s.tier=null;s.fresh=true},s=>!s.tier],['Near you · Frankfurt',s=>{s.loc='Frankfurt';s.locOn=true},s=>s.locOn&&s.loc==='Frankfurt'],['City: Paris',s=>{s.loc='Paris';s.locOn=true},s=>s.locOn&&s.loc==='Paris'],['Location off',s=>{s.loc='Frankfurt';s.locOn=false},s=>!s.locOn]],
  code:[['New member',s=>{s.returning=false},s=>!s.returning],['Returning member',s=>{s.returning=true},s=>s.returning]],
  watches:[['All brands',s=>{s.brand='All'},s=>s.brand==='All'],['Filtered: Rolex',s=>{s.brand='Rolex'},s=>s.brand==='Rolex']],
  product:[['Nautilus',s=>{s.item='nautilus'},s=>s.item==='nautilus'],['Kelly 25',s=>{s.item='kelly'},s=>s.item==='kelly']],
@@ -1205,7 +1239,7 @@ const STATES={
  request:[['Quote ready',s=>{s.req='patek';s.paid=false},s=>s.req==='patek'&&!s.paid],['Paid',s=>{s.req='patek';s.paid=true;s.pay='full'},s=>s.req==='patek'&&s.paid],['Needs details',s=>{s.req='gstaad'},s=>s.req==='gstaad']],
  checkout:[['Pay in full',s=>{s.pay='full'},s=>s.pay==='full'],['30% deposit',s=>{s.pay='deposit'},s=>s.pay==='deposit'],['Identity verified',s=>{s.kyc='verified'},s=>s.kyc==='verified']],
  kycweb:[['Start',s=>{s.kycStep=0},s=>s.kycStep===0],['Verified',s=>{s.kycStep=4},s=>s.kycStep>=4]],
- member:[['Gold',s=>{s.tier='Gold'},s=>s.tier==='Gold'],['Platinum',s=>{s.tier='Platinum'},s=>s.tier==='Platinum']],
+ member:[['New member',s=>{s.tier=null;s.planSel=null},s=>!s.tier],['Gold',s=>{s.tier='Gold';s.planSel=null},s=>s.tier==='Gold'],['Platinum',s=>{s.tier='Platinum';s.planSel=null},s=>s.tier==='Platinum'],['Black',s=>{s.tier='Black';s.planSel=null},s=>s.tier==='Black']],
  appicon:[['Persimon icon',s=>{s.appIcon='Default'},s=>s.appIcon==='Default'],['Gold icon',s=>{s.appIcon='Gold'},s=>s.appIcon==='Gold']],
  profile:[['Not verified',s=>{s.kyc='none'},s=>s.kyc!=='verified'],['Verified',s=>{s.kyc='verified'},s=>s.kyc==='verified']],
  inbox:[['Unread',s=>{s.unread=new Set(['elena','patek'])},s=>s.unread.size>0],['All read',s=>{s.unread=new Set()},s=>s.unread.size===0]],
@@ -1214,7 +1248,7 @@ const STATES={
 };
 const nStates=Object.values(STATES).reduce((a,v)=>a+v.length,0);
 $('#brand').innerHTML=logo()+'Persimon';
-$('#navMeta').textContent=`iOS prototype · v2.2 · ${ORDER.length} screens · ${nStates} states`;
+$('#navMeta').textContent=`iOS prototype · v2.3 · ${ORDER.length} screens · ${nStates} states`;
 $('#list').innerHTML=FLOWS.map(([s,it])=>`<div class="flow"><h4>${s}</h4>${it.map(([id,code,name,sh])=>`<button class="scr" data-id="${id}"><span class="code">${code}</span>${name}${sh?'<span class="kind">Sheet</span>':''}</button>${STATES[id]?`<div class="states">${STATES[id].map(([l],i)=>`<button class="st" data-id="${id}" data-i="${i}">${l}</button>`).join('')}</div>`:''}`).join('')}</div>`).join('');
 $('#list').addEventListener('click',e=>{const st=e.target.closest('.st'),b=e.target.closest('.scr');
  if(st){const id=st.dataset.id;STATES[id][+st.dataset.i][1](S);const here=(sheetId||cur)===id;if(here){if(sheetId)renderSheet(true);refresh()}else jump(id)}
