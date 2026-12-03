@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
  --gray5:#E5E5EA; --gray4:#D1D1D6; --bubble:#E9E9EB; --thumb:#FFFFFF; --hl:rgba(0,0,0,.05);
  --glass:rgba(255,255,255,.7); --glass2:rgba(250,250,252,.86); --bar:rgba(250,250,252,.8); --glass-edge:rgba(255,255,255,.75);
  --green:#34C759; --red:#FF3B30; --orange:#FF9500;
- --line:rgba(60,60,67,.18); --gold:#9A7637; --sysblue:#007AFF;
+ --line:rgba(60,60,67,.18); --gold:#9A7637; --sysblue:#007AFF; --tier:var(--gold);
  --sbh:54px; --hb:34px;
  position:absolute;top:0;left:0;width:393px;height:852px;transform-origin:top left;border-radius:55px;overflow:hidden;background:#000;color:var(--label);
  font-family:var(--sf);font-size:17px;line-height:1.3;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;
@@ -387,7 +387,7 @@ button.row:active,.rcell:active,.icell:active{background:var(--hl)}
 .hello .av{width:96px;height:96px;border-radius:50%;background:center/cover;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
 
 /* membership level */
-.tierb{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:13px;box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;flex:none;margin-bottom:7px;white-space:nowrap}
+.tierb{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:13px;box-shadow:inset 0 0 0 1px var(--tier);color:var(--tier);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;flex:none;margin-bottom:7px;white-space:nowrap}
 .tierb svg{width:11px;height:11px}
 .tierbar{display:block;width:calc(100% - 32px);margin:2px 16px 28px;text-align:left}
 .tierbar .tb-top{display:flex;align-items:center;gap:10px}
@@ -396,16 +396,16 @@ button.row:active,.rcell:active,.icell:active{background:var(--hl)}
 .tierbar .tb-txt b{color:var(--label);font-weight:600}
 .tierbar .chev{color:var(--label3)}
 .tline{display:block;height:2px;border-radius:1px;background:var(--line);margin-top:12px;position:relative;overflow:hidden}
-.tline i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:1px}
-.gold{color:var(--gold)}
-.prio{align-self:center;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:4px 0 8px}
+.tline i{position:absolute;left:0;top:0;bottom:0;background:var(--tier);border-radius:1px}
+.gold{color:var(--tier)}
+.prio{align-self:center;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tier);margin:4px 0 8px}
 .mhead{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 24px 26px;gap:6px}
-.mhead .mhex{color:var(--gold);margin-bottom:6px}
+.mhead .mhex{color:var(--tier);margin-bottom:6px}
 .mhead .sec{font-size:15px}
 .mprog{margin:0 16px 30px}
 .mprog .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--label2);margin-top:9px}
 .mprog .lbl b{color:var(--label);font-weight:600}
-.lvl-now{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.lvl-now{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tier)}
 /* location */
 .shead .locbtn{display:inline-flex;align-items:center;gap:4px;font-size:15px;color:var(--tint)}
 .shsub{font-size:13px;color:var(--label2);padding:0 16px 12px;margin-top:-8px}
@@ -443,6 +443,31 @@ button.row:active,.rcell:active,.icell:active{background:var(--hl)}
 .wp-ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:30px 0 10px}
 .wp-ok .tick{width:64px;height:64px;border-radius:50%;background:#1F7A4D;color:#fff;display:grid;place-items:center;margin-bottom:6px}
 .wp-foot{font-size:12px;color:#8E8E93;margin-top:22px;text-align:center}
+
+/* v2.2: plan colour, airy settings, tab avatar, plans, app icons */
+.phone[data-tier="Silver"]{--tier:#8C9096}
+.phone[data-tier="Platinum"]{--tier:#66737F}
+.phone.dark[data-tier="Platinum"]{--tier:#AAB6C2}
+.phone[data-tier="Black"]{--tier:var(--label)}
+.screen.airy .gcard,.sheet.airy .gcard{border:0}
+.screen.airy .row+.row::before,.screen.airy .rcell+.rcell::before,.sheet.airy .row+.row::before{display:none}
+.screen.airy .row+.cellpad,.screen.airy .cellpad+.row::before{border-top:0}
+.screen.airy .group,.sheet.airy .group{margin-bottom:34px}
+.screen.airy .ghead,.sheet.airy .ghead{padding-bottom:4px}
+.tabav{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--tint);background:var(--tint-soft);box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--tier);margin-bottom:1px}
+.eyebrow .tiere{display:inline-flex;align-items:center;gap:4px;color:var(--tier);font:inherit;letter-spacing:.04em;text-transform:uppercase}
+.tierbar .tb-up{font-size:15px;font-weight:500;color:var(--tint)}
+.plan .lab{padding-right:8px}
+.pr{font-size:15px;color:var(--label2);white-space:nowrap;align-self:flex-start;padding-top:1px}
+.icongrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 10px;padding:4px 18px 26px}
+.aicon{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:500;position:relative;text-align:center}
+.aicon .ai{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:transform .2s}
+.aicon:active .ai{transform:scale(.94)}
+.aicon .ai svg{width:44px;height:40px}
+.aicon.sel .ai{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--tint),0 4px 14px rgba(0,0,0,.14)}
+.aicon.locked .ai{opacity:.9}
+.aicon .lk{position:absolute;top:-6px;left:calc(50% + 26px);width:24px;height:24px;border-radius:50%;background:var(--bg);box-shadow:0 1px 5px rgba(0,0,0,.2);display:grid;place-items:center;color:var(--label2)}
+.aicon small{font-size:11px;font-weight:400;color:var(--label2);margin-top:-6px}
 
 /* tab bar */
 #tabbar{position:absolute;left:14px;right:14px;bottom:calc(var(--hb) - 8px);height:64px;display:flex;gap:10px;z-index:20;transition:transform .45s var(--ease),opacity .3s}
@@ -627,6 +652,7 @@ const P={
  book:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>'
 };
 const ic=(n,s=22,v='')=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${v==='fill'?'currentColor':'none'}" stroke="currentColor" stroke-width="${v==='bold'?2.3:1.9}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+function hexSvg(c0,c1){const C=[[0,0],[-38.1,-66],[38.1,-66],[76.2,0],[38.1,66],[-38.1,66],[-76.2,0]];const hx=(x,y)=>{let d='';for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-90);d+=(k?'L':'M')+(x+40*Math.cos(a)).toFixed(1)+' '+(y+40*Math.sin(a)).toFixed(1)}return d+'Z'};return `<svg viewBox="-118 -108 236 216" aria-hidden="true">${C.map(([x,y],i)=>`<path d="${hx(x,y)}" fill="${i?c1:c0}"/>`).join('')}</svg>`}
 function logo(mono){const C=[[0,0],[-38.1,-66],[38.1,-66],[76.2,0],[38.1,66],[-38.1,66],[-76.2,0]];
  const hex=(x,y)=>{let d='';for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-90);d+=(k?'L':'M')+(x+40*Math.cos(a)).toFixed(1)+' '+(y+40*Math.sin(a)).toFixed(1)}return d+'Z'};
  return `<svg viewBox="-118 -108 236 216" aria-hidden="true">${C.map(([x,y],i)=>`<path d="${hex(x,y)}" fill="${mono?'#fff':(i?'#89341C':'#E4572E')}" opacity="${mono&&i===0?.7:1}"/>`).join('')}</svg>`}
@@ -660,8 +686,11 @@ const ITEMS={
  mcVilla:{k:'service',name:'Cap Ferrat villa for the weekend',eyebrow:'Stay',loc:'Cap Ferrat · 20 min',meta:'Sea view · 6 bedrooms',price:'€ 14,000 / night',img:'villa',inc:['Private chef','Boat transfer to Monaco','Daily housekeeping'],unit:'Nights',q:2}
 };
 const NEAR={Frankfurt:['car','fraChef','fraVilla'],Paris:['parShop','parChef','parCar'],Dubai:['dxbYacht','dxbVilla','dxbCar'],Monaco:['yacht','mcChef','mcVilla']};
-const TIER={name:'Gold',spent:68400,next:'Platinum',nextAt:100000,since:'2026',no:'00412'};
-const LEVELS=[['Silver','Quotes within a day','Every member'],['Gold','Priority replies, insured delivery, members-only events','From € 25,000 a year'],['Platinum','A dedicated concierge, early access to drops','From € 100,000 a year'],['Black','Everything, arranged personally','By invitation']];
+const TIER_ORDER=['Silver','Gold','Platinum','Black'];
+const PLANS={Silver:{label:'Free',perks:'Quotes within a day'},Gold:{label:'€ 2,400 a year',perks:'Priority replies, insured delivery, members-only events'},Platinum:{label:'€ 9,600 a year',perks:'A dedicated concierge, early access to drops'},Black:{label:'By invitation',perks:'Everything, arranged personally'}};
+const BENEFITS={Silver:[['bubble','Quotes within a day']],Gold:[['bubble','Replies within 15 minutes'],['shield','Insured delivery included'],['calendar','Members-only events']],Platinum:[['person','A dedicated concierge'],['bubble','Replies within 5 minutes'],['sparkles','Early access to drops'],['shield','Insured delivery included']],Black:[['sparkles','Everything, arranged personally']]};
+const TIER={get name(){return S.tier},get next(){const i=TIER_ORDER.indexOf(S.tier);return i>=0&&i<2?TIER_ORDER[i+1]:null},renews:'12 Jan 2027',since:'2026',no:'00412'};
+const ICONS={Default:{bg:'#FEF7F5',c0:'#E4572E',c1:'#89341C'},Silver:{bg:'linear-gradient(145deg,#F7F7F8,#C4C7CC)',c0:'#FFFFFF',c1:'#6E7279'},Gold:{bg:'linear-gradient(145deg,#EBD9AE,#A27C38)',c0:'#FFF7E2',c1:'#5A3E12'},Platinum:{bg:'linear-gradient(145deg,#5D6976,#232A32)',c0:'#FFFFFF',c1:'#DCE3EA'},Black:{bg:'linear-gradient(145deg,#2C2C2E,#0A0A0B)',c0:'#D2B27A',c1:'#EFE3C6'}};
 const KYC_LIMIT=10000;
 const eur=n=>'€ '+n.toLocaleString('en-US');
 const WATCHES=['nautilus','daytona','submariner','royaloak','aquanaut','code1159'];
@@ -712,7 +741,7 @@ function reset(){clearAll();S={returning:false,email:'',otp:['','','','','',''],
   noma:[{me:1,t:'Table for 4 at Noma, Friday around 8pm.',time:'Monday 09:14'},{t:"I'm checking with the restaurant now. I'll confirm by tonight."}]},
  unread:new Set(['elena','patek']),typing:null,ri:{},
  wl:'All',clothing:'M / 48',shoes:'EU 42',ring:'54',dietary:'Vegetarian',cuisine:'Japanese',favBrands:new Set(['Hermès']),notif:true,emailUp:false,
- loc:'Frankfurt',locOn:true,kyc:'none',kycFrom:'checkout',kycStep:0}}
+ loc:'Frankfurt',locOn:true,kyc:'none',kycFrom:'checkout',kycStep:0,tier:'Gold',appIcon:'Default'}}
 reset();
 const firstName=()=>S.name||'Nadia';
 const initials=()=>(firstName()[0]||'N').toUpperCase()+'K';
@@ -725,12 +754,12 @@ const FLOWS=[
  ['Ask',[['ask','3.1','New request',1]]],
  ['Requests',[['requests','4.1','Requests'],['request','4.2','Request detail'],['checkout','4.3','Checkout',1],['kyc','4.4','Identity check',1],['kycweb','4.5','Verification (browser)',1]]],
  ['Messages',[['inbox','5.1','Messages'],['conversation','5.2','Conversation']]],
- ['Profile',[['profile','6.1','Profile'],['wishlist','6.2','Wishlist'],['preferences','6.3','Preferences'],['member','6.4','Membership',1]]]
+ ['Profile',[['profile','6.1','Profile'],['wishlist','6.2','Wishlist'],['preferences','6.3','Preferences'],['member','6.4','Membership',1],['appicon','6.5','App icon',1]]]
 ];
 const ORDER=FLOWS.flatMap(([s,it])=>it.map(i=>({id:i[0],code:i[1],name:i[2],sheet:!!i[3],sec:s})));
 const META=Object.fromEntries(ORDER.map(o=>[o.id,o]));
 const PARENT={email:'welcome',code:'email',setup:'code',locate:'code',search:'home',watches:'home',product:'watches',service:'home',event:'home',request:'requests',conversation:'inbox',wishlist:'profile',preferences:'profile'};
-const SHEET_BASE={hello:'home',reqsheet:'product',ask:'home',checkout:'request',kyc:'request',kycweb:'request',member:'profile'};
+const SHEET_BASE={hello:'home',reqsheet:'product',ask:'home',checkout:'request',kyc:'request',kycweb:'request',member:'profile',appicon:'profile'};
 
 /* ---------- building blocks ---------- */
 const NOT=w=>`data-toast="${w} isn't in this prototype"`;
@@ -748,7 +777,6 @@ const stepper=act=>`<span class="stepper"><button data-act="${act}" data-arg="-1
 const hero=(img,h=430)=>`<div class="phero" style="height:${h}px"><div class="bgi" style="${bgi(img)}"></div></div>`;
 const tierTag=()=>`<span class="tierb">${ic('hex',11,'fill')}${TIER.name}</span>`;
 const tierBadge=()=>`<button class="tierb" data-sheet="member" aria-label="${TIER.name} member">${ic('hex',11,'fill')}${TIER.name}</button>`;
-const toNext=()=>TIER.nextAt-TIER.spent;
 const authBtn=(k,l,a)=>`<button class="btn auth ${k}" ${a}><img class="lg" src="img/${k}.svg" alt="">${l}</button>`;
 function rstat(id){
  if(id==='patek')return S.paid?{st:2,label:S.pay==='deposit'?'Deposit paid':'Paid',sub:'Arrives Nov 25 – 27',tone:'green'}:{st:1,label:'Quote ready',sub:'€ 142,000 · valid until 24 Nov',tone:'tint'};
@@ -794,7 +822,7 @@ setup:()=>({title:'',right:`<button class="nbtn" data-act="finishSetup">Skip</bu
 
 home:()=>{const a=activeReqs(),list=[...a.att,...a.prog],need=a.att.length;
  const nearMe=S.locOn&&S.loc==='Frankfurt';
- return {large:true,title:'Discover',eyebrow:dateLine(),tab:'home',ltRight:tierBadge(),
+ return {large:true,title:'Discover',eyebrow:dateLine(),tierEyebrow:true,tab:'home',
  body:`<button class="searchbar" data-go="search">${ic('search',18)}<span>Watches, stays, chefs</span></button>
  <div class="shead"><h3>Your requests</h3><button data-tab="requests">See All</button></div>
  ${group(list.slice(0,3).map(rcell),{foot:need?`${need} need${need>1?'':'s'} your reply · ${list.length} active in total`:`${list.length} active`})}
@@ -841,7 +869,7 @@ requests:()=>{let body=`<div class="segwrap">${seg(['Active','Completed'],S.reqS
  if(S.reqSeg==='Active'){const {att,prog}=activeReqs();
   body+=group(att.map(rcell),{head:'Needs your attention'})+group(prog.map(rcell),{head:'In progress'});}
  else body+=group(['mykonos','kelly'].map(rcell),{foot:'Receipts stay here for seven years.'});
- return {large:true,title:'Requests',tab:'requests',grouped:true,right:`<button class="gbtn" data-sheet="ask" aria-label="New request">${ic('plus',22,'bold')}</button>`,body}},
+ return {large:true,title:'Requests',tierEyebrow:true,tab:'requests',grouped:true,right:`<button class="gbtn" data-sheet="ask" aria-label="New request">${ic('plus',22,'bold')}</button>`,body}},
 
 request:()=>{const id=S.req,r=reqData(id),s=rstat(id);let card='';
  if(id==='patek'&&!S.paid)card=`<div class="group"><div class="gcard cellpad quote"><div class="who"><span class="av" style="${bgi('concierge')}"></span><span class="fn sec">Quote from Elena · valid until 24 Nov</span></div><p class="amt num" style="margin-top:10px">€ 142,000</p><p class="sec" style="font-size:15px;line-height:20px">Unworn 2021, full set. Insured delivery to Frankfurt included.</p><div class="btnrow"><button class="btn filled" data-sheet="checkout">Accept &amp; Pay</button><button class="btn tinted" data-act="thread" data-arg="patek" data-go="conversation">Message</button></div></div></div>`;
@@ -856,7 +884,7 @@ request:()=>{const id=S.req,r=reqData(id),s=rstat(id);let card='';
  ${id==='patek'?group([row('Certificate of authenticity',{ic:'doc',bg:'#8E8E93',chev:1,a:NOT('The document viewer')}),row('Seller condition report',{ic:'doc',bg:'#8E8E93',chev:1,a:NOT('The document viewer')})],{head:'Documents'}):''}`,
  mount:el=>{if(S.justPaid){S.justPaid=false;const f=el.querySelector('.track .fill');requestAnimationFrame(()=>requestAnimationFrame(()=>{if(f)f.style.width=f.dataset.to+'%'}))}}}},
 
-inbox:()=>({large:true,title:'Messages',tab:'inbox',right:`<button class="gbtn" data-sheet="ask" aria-label="New request">${ic('compose',20)}</button>`,
+inbox:()=>({large:true,title:'Messages',tierEyebrow:true,tab:'inbox',right:`<button class="gbtn" data-sheet="ask" aria-label="New request">${ic('compose',20)}</button>`,
  body:`<label class="searchbar" for="iq">${ic('search',18)}<input id="iq" placeholder="Search" autocomplete="off"></label>
  <div>${['elena','patek','gstaad','noma'].map(k=>{const t=TH[k],m=S.threads[k],last=[...m].reverse().find(x=>x.t)||{t:''};return `<button class="icell ${S.unread.has(k)?'unread':''}" data-act="thread" data-arg="${k}" data-go="conversation"><span class="ud"></span><span class="av" style="${bgi(t.img)}"></span><span class="tx"><span class="tp"><span class="nm">${k==='elena'?'Elena · <span class="gold">Gold concierge</span>':t.name}</span><span class="tm">${S.typing===k?'now':t.time}${ic('chevR',13,'bold')}</span></span><span class="pv">${S.typing===k?'Elena is typing…':(last.me?'You: ':'')+esc(last.t)}</span></span></button>`}).join('')}</div>`}),
 
@@ -870,21 +898,22 @@ conversation:()=>{const k=S.thread,t=TH[k],m=S.threads[k];let prev=null,html='';
  bottom:`<div class="quick">${(QUICK[k]||[]).map(q=>`<button class="chip" data-act="quick" data-arg="${esc(q)}">${q}</button>`).join('')}</div><div class="composer"><button class="plus" ${NOT('Attachments')} aria-label="Attach">${ic('plus',20,'bold')}</button><label class="fld" for="msg"><input id="msg" placeholder="Message" autocomplete="off" aria-label="Message"><button class="send" data-act="send" aria-label="Send">${ic('arrowUp',18,'bold')}</button></label></div>`,bottomCol:true,
  mount:(el,again)=>{S.unread.delete(k);const sc=el.querySelector('.scroll');if(sc)sc.scrollTop=sc.scrollHeight}}},
 
-profile:()=>({large:true,title:'Profile',tab:'profile',grouped:true,
- body:`<button class="tierbar" data-sheet="member"><span class="tb-top">${tierTag()}<span class="tb-txt"><b>${eur(toNext())}</b> to ${TIER.next}</span><span class="chev">${ic('chevR',16,'bold')}</span></span><span class="tline"><i style="width:${TIER.spent/TIER.nextAt*100}%"></i></span></button>
+profile:()=>({large:true,title:'Profile',tab:'profile',grouped:true,airy:true,
+ body:`<button class="tierbar" data-sheet="member"><span class="tb-top">${tierTag()}<span class="tb-txt">Renews ${TIER.renews}</span>${TIER.next?'<span class="tb-up">Upgrade</span>':''}<span class="chev">${ic('chevR',16,'bold')}</span></span></button>
  ${group([`<button class="row me" ${NOT('Account details')}><span class="av">${initials()}</span><span class="lab"><span class="hl" style="display:block;font-size:20px">${esc(firstName())} Karimi</span><small>nadia@email.com · Account</small></span><span class="chev">${ic('chevR',16,'bold')}</span></button>`])}
- <div class="pass" ${TAP} ${NOT('Adding the membership pass to Wallet')}><div class="pt"><span class="wm">${logo(true)}PERSIMON</span><span class="tier">GOLD</span></div><div class="pb"><div><small>Member</small><b>${esc(firstName())} Karimi</b></div><div><small>No.</small><b class="num">00412</b></div><div><small>Since</small><b>2026</b></div></div></div>
- ${group([row('Wishlist',{ic:'heart',bg:'#E4572E',val:S.saved.size,chev:1,a:'data-go="wishlist"'}),row('Preferences',{ic:'sliders',bg:'#8E8E93',chev:1,a:'data-go="preferences"'})])}
- ${group([row('Addresses',{ic:'house',bg:'#89341C',val:'2',chev:1,a:NOT('Addresses')}),row('Payment',{ic:'card',bg:'#34C759',val:'Visa •••• 4417',chev:1,a:NOT('Payment methods')})])}
- ${group([row('Identity verification',{ic:'shield',val:S.kyc==='verified'?'<span class="tone-green">Verified</span>':'Not verified',chev:1,a:'data-act="kycFromProfile"'})],{foot:`Needed once for purchases over ${eur(KYC_LIMIT)}.`})}
- ${group([row('Notifications',{ic:'bell',bg:'#FF9500',right:switchEl(S.notif),a:'data-anim="switch" data-act="notif"'}),row('Concierge updates by email',{ic:'mail',bg:'#5E5CE6',right:switchEl(S.emailUp),a:'data-anim="switch" data-act="emailUp"'})],{foot:'Elena messages you here first. Email is a backup.'})}
- ${group([row('Help & contact',{ic:'help',bg:'#8E8E93',chev:1,a:'data-act="thread" data-arg="elena" data-go="conversation"'})])}
+ <div class="pass" ${TAP} ${NOT('Adding the membership pass to Wallet')}><div class="pt"><span class="wm">${logo(true)}PERSIMON</span><span class="tier">${TIER.name.toUpperCase()}</span></div><div class="pb"><div><small>Member</small><b>${esc(firstName())} Karimi</b></div><div><small>No.</small><b class="num">00412</b></div><div><small>Since</small><b>2026</b></div></div></div>
+ ${group([row('Plan',{ic:'sparkles',val:TIER.name,chev:1,a:'data-sheet="member"'}),row('App icon',{ic:'layers',val:S.appIcon==='Default'?'Persimon':S.appIcon,chev:1,a:'data-sheet="appicon"'})],{head:'Membership'})}
+ ${group([row('Wishlist',{ic:'heart',bg:'#E4572E',val:S.saved.size,chev:1,a:'data-go="wishlist"'}),row('Preferences',{ic:'sliders',bg:'#8E8E93',chev:1,a:'data-go="preferences"'})],{head:'Your collection'})}
+ ${group([row('Addresses',{ic:'house',bg:'#89341C',val:'2',chev:1,a:NOT('Addresses')}),row('Payment',{ic:'card',bg:'#34C759',val:'Visa •••• 4417',chev:1,a:NOT('Payment methods')})],{head:'Account'})}
+ ${group([row('Identity verification',{ic:'shield',val:S.kyc==='verified'?'<span class="tone-green">Verified</span>':'Not verified',chev:1,a:'data-act="kycFromProfile"'})],{head:'Security',foot:`Needed once for purchases over ${eur(KYC_LIMIT)}.`})}
+ ${group([row('Notifications',{ic:'bell',bg:'#FF9500',right:switchEl(S.notif),a:'data-anim="switch" data-act="notif"'}),row('Concierge updates by email',{ic:'mail',bg:'#5E5CE6',right:switchEl(S.emailUp),a:'data-anim="switch" data-act="emailUp"'})],{head:'Notifications',foot:'Elena messages you here first. Email is a backup.'})}
+ ${group([row('Help & contact',{ic:'help',bg:'#8E8E93',chev:1,a:'data-act="thread" data-arg="elena" data-go="conversation"'})],{head:'Support'})}
  ${group([row('Sign Out',{cls:'danger',a:'data-act="signOut"'})])}`}),
 
 wishlist:()=>{let ids=[...S.saved];if(S.wl==='Products')ids=ids.filter(i=>ITEMS[i].k==='product');if(S.wl==='Services')ids=ids.filter(i=>ITEMS[i].k!=='product');
  return {title:'Wishlist',body:`<div class="segwrap">${seg(['All','Products','Services'],S.wl,'wl')}</div>${ids.length?`<div class="grid">${ids.map(i=>pcard(i)).join('')}</div>`:`<div class="empty"><p class="t2">Nothing here yet</p><p class="sec">Tap the heart on anything you like to keep it here.</p></div>`}`}},
 
-preferences:()=>({title:'Preferences',grouped:true,body:`${group([mrow('Clothing','clothing'),mrow('Shoes','shoes'),mrow('Ring','ring')],{head:'Sizes'})}
+preferences:()=>({title:'Preferences',grouped:true,airy:true,body:`${group([mrow('Clothing','clothing'),mrow('Shoes','shoes'),mrow('Ring','ring')],{head:'Sizes'})}
  ${group([`<div class="cellpad"><div class="chips wrap" style="padding:0">${INTERESTS.map(t=>chip(t,S.interests.has(t),`data-act="interest" data-arg="${t}"`)).join('')}</div></div>`],{head:'Interests',foot:'Elena uses these to pick what you see in Discover.'})}
  ${group([mrow('Dietary','dietary'),mrow('Favourite cuisine','cuisine')],{head:'Food & drink'})}
  ${group([`<div class="cellpad"><div class="chips wrap" style="padding:0">${['Hermès','Patek Philippe','Loro Piana','Aman','Bottega Veneta'].map(t=>chip(t,S.favBrands.has(t),`data-act="favBrand" data-arg="${t}"`)).join('')}</div></div>`],{head:'Favourite brands'})}`})
@@ -920,10 +949,14 @@ checkout:()=>{const dep=S.pay==='deposit';
  ${group([row('Identity check',{ic:'shield',sub:`Needed once for purchases over ${eur(KYC_LIMIT)}`,val:S.kyc==='verified'?'<span class="tone-green">Verified</span>':'Before paying'})])}`,
  bottom:btn(`Pay ${dep?'€ 42,600':'€ 142,000'}`,'filled','id="payBtn" data-act="pay"')}},
 
-member:()=>({title:'Membership',plain:true,left:'',right:'<button class="nbtn bold" data-close>Done</button>',body:`<div class="mhead"><span class="mhex">${ic('hex',44,'fill')}</span><h1 class="t1">${TIER.name}</h1><p class="sec">Member No. ${TIER.no} · since ${TIER.since}</p></div>
- <div class="mprog"><span class="tline" style="margin:0"><i style="width:${TIER.spent/TIER.nextAt*100}%"></i></span><div class="lbl"><span><b>${eur(TIER.spent)}</b> this year</span><span>${TIER.next} at ${eur(TIER.nextAt)}</span></div></div>
- ${group(LEVELS.map(([n,perk,req])=>row(n===TIER.name?`${n} <span class="lvl-now">· You</span>`:n,{sub:`${req} · ${perk}`,right:n===TIER.name?`<span class="gold">${ic('check',18,'bold')}</span>`:''})),{head:'Levels'})}
- ${group([row('Replies within 15 minutes',{ic:'bubble'}),row('Insured delivery included',{ic:'shield'}),row('Members-only events',{ic:'calendar'}),row('Early access to drops',{ic:'sparkles'})],{head:'Your benefits',foot:'Levels are based on completed purchases in the last 12 months.'})}`}),
+member:()=>{const cur=TIER.name,nx=TIER.next;return {title:'Membership',plain:true,airy:true,left:'',right:'<button class="nbtn bold" data-close>Done</button>',body:`<div class="mhead"><span class="mhex">${ic('hex',44,'fill')}</span><h1 class="t1">${cur}</h1><p class="sec">${PLANS[cur].label} · renews ${TIER.renews}</p></div>
+ ${group(BENEFITS[cur].map(([i,t])=>row(t,{ic:i})),{head:'Your benefits'})}
+ ${group(TIER_ORDER.map(n=>row(n===cur?`${n} <span class="lvl-now">· Your plan</span>`:n,{cls:'plan',sub:PLANS[n].perks,right:`<span class="pr">${PLANS[n].label}</span>`})),{head:'Plans'})}
+ ${group([row('Manage subscription',{cls:'action',a:NOT('Subscription settings')})],{foot:'Billed yearly. Your plan only changes when you change it, not with what you spend.'})}`,
+ bottom:nx?btn(`Upgrade to ${nx} · ${PLANS[nx].label}`,'filled','data-act="upgrade"'):''}},
+
+appicon:()=>({title:'App Icon',plain:true,left:'',right:'<button class="nbtn bold" data-close>Done</button>',body:`<p class="lead c" style="padding:0 34px 20px;margin:0">Choose how Persimon looks on your Home Screen. Icons unlock with your plan.</p>
+ <div class="icongrid">${['Default',...TIER_ORDER].map(k=>{const lock=k!=='Default'&&TIER_ORDER.indexOf(k)>TIER_ORDER.indexOf(S.tier),I=ICONS[k];return `<button class="aicon ${S.appIcon===k?'sel':''} ${lock?'locked':''}" ${lock?`data-toast="${k==='Black'?'Black is by invitation':'Included with '+k}"`:`data-act="setIcon" data-arg="${k}"`} aria-label="${k==='Default'?'Persimon':k} icon"><span class="ai" style="background:${I.bg}">${hexSvg(I.c0,I.c1)}</span>${lock?`<span class="lk">${ic('lock',13,'bold')}</span>`:''}${k==='Default'?'Persimon':k}${lock?`<small>${k==='Black'?'By invitation':k+' plan'}</small>`:''}</button>`}).join('')}</div>`}),
 
 kyc:()=>({title:'',plain:true,left:'<button class="nbtn" data-act="kycBack">Cancel</button>',body:`<div class="hello kyc"><span class="kic">${ic('shield',36)}</span><h1 class="t1 c">Verify your identity</h1>
  <p class="lead">Purchases over ${eur(KYC_LIMIT)} need a one-time identity check. It takes about three minutes on our verification partner's secure page.</p>
@@ -959,24 +992,25 @@ const curEl=()=>stackEl.querySelector('.screen.cur');
 
 function buildScreen(id,hasBack){
  const d=R[id]();const el=document.createElement('section');el.className='screen';el.dataset.id=id;
- ['grouped','large','hero','tallnav'].forEach(c=>{if(d[c])el.classList.add(c)});
+ ['grouped','large','hero','tallnav','airy'].forEach(c=>{if(d[c])el.classList.add(c)});
  if(d.tab)el.classList.add('has-tab');if(d.bottom)el.classList.add(d.composer?'has-composer':'has-bottom');if(d.nav===false)el.classList.add('no-nav');
  if(d.raw){el.innerHTML=d.body}
  else{const nav=d.nav===false?'':`<header class="nav"><div class="nav-l">${d.left!==undefined?d.left:(hasBack?backBtn():'')}</div><div class="nav-t">${d.title||''}</div><div class="nav-r">${d.right||''}</div></header>`;
-  const lt=d.large?`<div class="lt-wrap"><div>${d.eyebrow?`<p class="eyebrow">${d.eyebrow}</p>`:''}<h1 class="lt">${d.title}</h1></div>${d.ltRight||''}</div>`:'';
+  const eb=d.tierEyebrow?`<button class="tiere" data-sheet="member">${ic('hex',10,'fill')}${TIER.name} member</button>${d.eyebrow?' · '+d.eyebrow:''}`:d.eyebrow;
+  const lt=d.large?`<div class="lt-wrap"><div>${eb?`<p class="eyebrow">${eb}</p>`:''}<h1 class="lt">${d.title}</h1></div>${d.ltRight||''}</div>`:'';
   el.innerHTML=`${nav}<div class="scroll">${lt}${d.body}</div>${d.bottom?`<div class="bottombar${d.bottomCol?' col':''}">${d.bottom}</div>`:''}`;
   const sc=el.querySelector('.scroll'),th=d.hero?290:(d.large?40:2),bg=el.querySelector('.phero .bgi');
   sc.addEventListener('scroll',()=>{const y=sc.scrollTop;el.classList.toggle('scrolled',y>th);if(bg)bg.style.transform=`translateY(${Math.max(0,y)*.4}px)`;if(el.classList.contains('cur'))chrome()},{passive:true});}
  el.querySelectorAll('img.lg').forEach(i=>{i.addEventListener('load',()=>i.classList.add('ok'));i.addEventListener('error',()=>i.remove())});
  el._d=d;return el}
 
-function chrome(){const el=curEl(),d=(el&&el._d)||{};
+function chrome(){phone.dataset.tier=S.tier;const el=curEl(),d=(el&&el._d)||{};
  const light=!sheetId&&(d.lightAlways||(d.light&&el&&!el.classList.contains('scrolled')));
  sbar.classList.toggle('light',!!light);homebar.classList.toggle('light',!!d.lightAlways&&!sheetId);
  tabbar.classList.toggle('hide',!d.tab);if(d.tab)renderTabbar(hist.length&&rootTab?rootTab:d.tab)}
 const TABS=[['home','Discover','compass'],['requests','Requests','checklist'],['inbox','Messages','bubble'],['profile','Profile','person']];
 function renderTabbar(a){const badge=id=>{const n=id==='requests'?S.reqBadge:id==='inbox'?S.unread.size:0;return n?`<span class="badge">${n}</span>`:''};
- tabbar.innerHTML=`<div class="tb-main">${TABS.map(([id,l,i])=>`<button class="tb-item ${a===id?'on':''}" data-tab="${id}" aria-current="${a===id?'page':'false'}">${ic(i,25,a===id?'bold':'')}<span>${l}</span>${badge(id)}</button>`).join('')}</div><button class="tb-ask" data-sheet="ask" aria-label="New request">${ic('plus',28,'bold')}</button>`}
+ tabbar.innerHTML=`<div class="tb-main">${TABS.map(([id,l,i])=>`<button class="tb-item ${a===id?'on':''}" data-tab="${id}" aria-current="${a===id?'page':'false'}">${id==='profile'?`<span class="tabav" aria-label="${TIER.name} member">${initials()}</span>`:ic(i,25,a===id?'bold':'')}<span>${l}</span>${badge(id)}</button>`).join('')}</div><button class="tb-ask" data-sheet="ask" aria-label="New request">${ic('plus',28,'bold')}</button>`}
 
 function show(id,mode='none'){
  clearTimeout(TM.resend);clearInterval(TM.resend);closeMenu();if(splashAnim){splashAnim.destroy();splashAnim=null}
@@ -1000,7 +1034,7 @@ function refresh(){const old=curEl();if(!old)return;const ae=document.activeElem
 
 function openSheet(id){closeMenu();sheetId=id;renderSheet(false);sheetEl.offsetWidth;sheetLayer.classList.add('open');phone.classList.add('sheet-open');chrome();updateSide();setHash()}
 function renderSheet(keep){const d=SH[sheetId]();const sc=keep&&sheetEl.querySelector('.sscroll'),top=sc?sc.scrollTop:0;
- sheetEl.className='sheet'+(d.plain?' plain':'')+(d.web?' web':'');
+ sheetEl.className='sheet'+(d.plain?' plain':'')+(d.web?' web':'')+(d.airy?' airy':'');phone.dataset.tier=S.tier;
  sheetEl.innerHTML=`<div class="grabzone"><div class="grab"></div>${d.noNav?'':`<div class="snav"><div class="nav-l">${d.left!==undefined?d.left:'<button class="nbtn" data-close>Cancel</button>'}</div><div class="nav-t">${d.title||''}</div><div class="nav-r">${d.right||''}</div></div>`}</div><div class="sscroll">${d.body}</div>${d.bottom?`<div class="sbottom">${d.bottom}</div>`:''}`;
  if(keep){const s2=sheetEl.querySelector('.sscroll');if(s2)s2.scrollTop=top}if(d.mount)d.mount(sheetEl,keep)}
 function swapSheet(id){sheetId=id;renderSheet(false);const c=sheetEl.querySelector('.sscroll');if(c&&!REDUCED&&c.animate)c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});chrome();updateSide();setHash()}
@@ -1024,6 +1058,7 @@ function openMenu(anchor,key){const m=MENUS[key],pr=phone.getBoundingClientRect(
  menuLayer.className='open';menuLayer.innerHTML=`<div class="mscrim" data-mclose></div><div class="menu" role="menu" style="left:${left}px;top:${top}px;transform-origin:${org}">${m.t?`<p class="mt">${m.t}</p>`:''}${m.o.map(o=>`<button role="menuitemradio" aria-checked="${o===S[m.k]}" data-mopt="${esc(o)}"><span class="ck">${o===S[m.k]?ic('check',17,'bold'):''}</span>${esc(o)}</button>`).join('')}</div>`;menuLayer._m=m}
 function actionSheet(title,acts){menuLayer.className='open as';menuLayer.innerHTML=`<div class="mscrim" data-mclose></div><div class="asheet"><div class="grp"><p class="at">${title}</p>${acts.map((a,i)=>`<button class="${a.danger?'danger':''}" data-asi="${i}">${a.l}</button>`).join('')}</div><button class="cancel" data-mclose>Cancel</button></div>`;menuLayer._acts=acts}
 function closeMenu(){menuLayer.className='';menuLayer.innerHTML=''}
+function sysAlert(t,m){menuLayer.className='open al';menuLayer.innerHTML=`<div class="mscrim"></div><div class="ialert" role="alertdialog"><div class="ia-b"><p class="ia-t">${t}</p>${m?`<p class="ia-m">${m}</p>`:''}</div><button data-mclose style="font-weight:600">OK</button></div>`}
 function locAlert(){menuLayer.className='open al';menuLayer.innerHTML=`<div class="mscrim"></div><div class="ialert" role="alertdialog" aria-label="Location access"><div class="ia-b"><p class="ia-t">Allow “Persimon” to use your location?</p><p class="ia-m">Persimon uses your location to show experiences and services near you.</p></div><button data-loc="once">Allow Once</button><button data-loc="using">Allow While Using App</button><button data-loc="deny">Don’t Allow</button></div>`}
 menuLayer.addEventListener('click',e=>{e.stopPropagation();const o=e.target.closest('[data-mopt]'),a=e.target.closest('[data-asi]');
  if(o){const m=menuLayer._m;S[m.k]=o.dataset.mopt;closeMenu();refresh();return}
@@ -1078,6 +1113,8 @@ const ACT={
  kycStart:()=>{S.kycStep=1;renderSheet(true);later('k1',1100,()=>{S.kycStep=2;if(sheetId==='kycweb')renderSheet(true);later('k2',1100,()=>{S.kycStep=3;if(sheetId==='kycweb')renderSheet(true);later('k3',1000,()=>{S.kycStep=4;if(sheetId==='kycweb')renderSheet(true)})})});return 'stop'},
  kycDone:()=>{clearTimeout(TM.k1);clearTimeout(TM.k2);clearTimeout(TM.k3);const ok=S.kycStep>=4;if(ok)S.kyc='verified';
   if(S.kycFrom==='checkout'){swapSheet('checkout');if(ok)island('Identity verified','shield')}else{closeSheet();refresh();if(ok)island('Identity verified','shield')}return 'stop'},
+ upgrade:()=>{const nx=TIER.next;if(!nx)return 'stop';actionSheet(`Upgrade to ${nx} for ${PLANS[nx].label}? You pay the prorated difference today.`,[{l:`Upgrade to ${nx}`,f:()=>hud('Upgrading…','Welcome to '+nx,()=>{S.tier=nx;if(sheetId)renderSheet(true);refresh();chrome()})}]);return 'stop'},
+ setIcon:a=>{if(S.appIcon===a)return 'stop';S.appIcon=a;renderSheet(true);sysAlert('You have changed the icon for “Persimon”.');return 'stop'},
  thread:a=>{S.thread=a},
  quick:a=>{sendMsg(a);return 'stop'},
  send:()=>{const i=document.getElementById('msg');sendMsg(i&&i.value);return 'stop'},
@@ -1168,6 +1205,8 @@ const STATES={
  request:[['Quote ready',s=>{s.req='patek';s.paid=false},s=>s.req==='patek'&&!s.paid],['Paid',s=>{s.req='patek';s.paid=true;s.pay='full'},s=>s.req==='patek'&&s.paid],['Needs details',s=>{s.req='gstaad'},s=>s.req==='gstaad']],
  checkout:[['Pay in full',s=>{s.pay='full'},s=>s.pay==='full'],['30% deposit',s=>{s.pay='deposit'},s=>s.pay==='deposit'],['Identity verified',s=>{s.kyc='verified'},s=>s.kyc==='verified']],
  kycweb:[['Start',s=>{s.kycStep=0},s=>s.kycStep===0],['Verified',s=>{s.kycStep=4},s=>s.kycStep>=4]],
+ member:[['Gold',s=>{s.tier='Gold'},s=>s.tier==='Gold'],['Platinum',s=>{s.tier='Platinum'},s=>s.tier==='Platinum']],
+ appicon:[['Persimon icon',s=>{s.appIcon='Default'},s=>s.appIcon==='Default'],['Gold icon',s=>{s.appIcon='Gold'},s=>s.appIcon==='Gold']],
  profile:[['Not verified',s=>{s.kyc='none'},s=>s.kyc!=='verified'],['Verified',s=>{s.kyc='verified'},s=>s.kyc==='verified']],
  inbox:[['Unread',s=>{s.unread=new Set(['elena','patek'])},s=>s.unread.size>0],['All read',s=>{s.unread=new Set()},s=>s.unread.size===0]],
  conversation:[['Nautilus quote',s=>{s.thread='patek'},s=>s.thread==='patek'],['Gstaad question',s=>{s.thread='gstaad'},s=>s.thread==='gstaad'],['Elena',s=>{s.thread='elena'},s=>s.thread==='elena']],
@@ -1175,7 +1214,7 @@ const STATES={
 };
 const nStates=Object.values(STATES).reduce((a,v)=>a+v.length,0);
 $('#brand').innerHTML=logo()+'Persimon';
-$('#navMeta').textContent=`iOS prototype · v2.1 · ${ORDER.length} screens · ${nStates} states`;
+$('#navMeta').textContent=`iOS prototype · v2.2 · ${ORDER.length} screens · ${nStates} states`;
 $('#list').innerHTML=FLOWS.map(([s,it])=>`<div class="flow"><h4>${s}</h4>${it.map(([id,code,name,sh])=>`<button class="scr" data-id="${id}"><span class="code">${code}</span>${name}${sh?'<span class="kind">Sheet</span>':''}</button>${STATES[id]?`<div class="states">${STATES[id].map(([l],i)=>`<button class="st" data-id="${id}" data-i="${i}">${l}</button>`).join('')}</div>`:''}`).join('')}</div>`).join('');
 $('#list').addEventListener('click',e=>{const st=e.target.closest('.st'),b=e.target.closest('.scr');
  if(st){const id=st.dataset.id;STATES[id][+st.dataset.i][1](S);const here=(sheetId||cur)===id;if(here){if(sheetId)renderSheet(true);refresh()}else jump(id)}
