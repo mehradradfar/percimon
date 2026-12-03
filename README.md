@@ -4,19 +4,26 @@ Clickable prototype for Persimon, a luxury concierge app: browse curated pieces,
 
 ## Files
 
-- `index.html` is the current prototype (v2.2), designed like a native iOS app: large titles, translucent bars, hairline lists, sheets, a floating tab bar, swipe-back and light/dark mode. It opens with the animated splash (`anim/persimon-onboarding.json`, played with lottie-web).
+- `index.html` is the current prototype (v2.3), designed like a native iOS app: large titles, translucent bars, hairline lists, sheets, a floating tab bar, swipe-back and light/dark mode. It opens with the animated splash (`anim/persimon-onboarding.json`, played with lottie-web).
 - `lofi.html` is the earlier grayscale lo-fi version of the flows.
 - `img/` holds the generated photography.
 - `design/` holds exports of the iOS design from Figma (page "Hi-Fi · iOS"): one image per flow plus the component kit.
 
 Both pages are static files with no build step. Open `index.html` in a browser, or serve the folder.
 
-## What's new in v2.2
+## What's new in v2.3
+
+- **Three plans, chosen by card.** Gold $1,000, Platinum $3,000 and Black $10,000 a year. Each card lists the services included.
+- **New members pick a plan on Discover.** After sign-up, Home shows the three plan cards; tapping one opens Choose a plan and Join.
+- **Hexagon profile icon.** The Profile tab and the account row show the member's initials on a hexagon in their plan colour: gold, platinum or black (an outline before they join).
+- The member card on Profile and the Silver tier are gone.
+
+## v2.2
 
 - **Settings without lines.** Profile, Preferences and Membership separate sections with headers and space only.
-- **Level everywhere.** The Profile tab shows the member's initials in a ring of their plan colour, and Discover, Requests and Messages show "GOLD MEMBER" above the title.
+- **Level everywhere.** Discover, Requests and Messages show "GOLD MEMBER" above the title.
 - **App icons by plan.** Members pick an app icon in Profile → App icon. Icons unlock with the plan. Platinum is dark slate so it never reads as Silver.
-- **Subscription plans.** Levels are paid yearly plans: Silver (free), Gold, Platinum, Black (by invitation). Spending never changes the plan. Profile shows the renewal date and Upgrade, and the Membership sheet compares plans. Prices are placeholders.
+- **Subscription plans.** Levels are paid yearly plans. Spending never changes the plan. Profile shows the renewal date and Upgrade.
 
 ## v2.1
 
@@ -27,7 +34,7 @@ Both pages are static files with no build step. Open `index.html` in a browser, 
 
 ## Design
 
-27 screens in six flows, built in Figma from an iOS-style kit that uses the Persimon colour variables. The prototype follows the same screens.
+29 screens in six flows, built in Figma from an iOS-style kit that uses the Persimon colour variables. The prototype follows the same screens.
 
 **Welcome** — one passwordless step for new and returning members: Apple, Google or email, then a code that fills itself in from Mail, then location access.
 ![Welcome flow](design/01-welcome.jpg)
@@ -44,7 +51,7 @@ Both pages are static files with no build step. Open `index.html` in a browser, 
 <img src="design/06-profile.jpg" alt="Profile flow" height="420">
 </p>
 
-The component kit (status bar, nav bar, tab bar, buttons, rows, segmented controls, chips, tier badge, app icons, cards, bubbles, sheet header) is in [`design/00-ios-kit.jpg`](design/00-ios-kit.jpg).
+The component kit (status bar, nav bar, tab bar, buttons, rows, segmented controls, chips, tier badge, plan cards, hexagon avatar, app icons, cards, bubbles, sheet header) is in [`design/00-ios-kit.jpg`](design/00-ios-kit.jpg).
 
 ## Deploy on Vercel
 
