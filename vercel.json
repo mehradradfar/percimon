@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "cd cms && npm ci --no-audit --no-fund",
+  "buildCommand": "bash scripts/vercel-build.sh",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [{ "source": "/cms", "destination": "/cms/", "permanent": false }]
+}
