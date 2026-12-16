@@ -1,0 +1,6 @@
+ios build exit 0 for 9af6f6b1b9232a34c140d829b9177e40c2a6a2cc
+
+Building co.persimon.persimon for simulator (ios)...
+Running Xcode build...                                          
+Xcode build done.                                           95.4s
+✓ Built build/ios/iphonesimulator/Runner.app
