@@ -9,10 +9,10 @@ import 'motion.dart';
 
 /// Opens [builder] as an iOS sheet over everything (tab bar included): the page
 /// behind scales back, and the sheet drags down to close.
-Future<T?> showSheet<T>(BuildContext context, Widget Function(BuildContext context, ScrollController scroll) builder) {
+Future<R?> showSheet<R>(BuildContext context, Widget Function(BuildContext context, ScrollController scroll) builder) {
   HapticFeedback.lightImpact();
-  return Navigator.of(context, rootNavigator: true).push<T>(
-    CupertinoSheetRoute<T>(scrollableBuilder: builder, showDragHandle: true),
+  return Navigator.of(context, rootNavigator: true).push<R>(
+    CupertinoSheetRoute<R>(scrollableBuilder: builder, showDragHandle: true),
   );
 }
 

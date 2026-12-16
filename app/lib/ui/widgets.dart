@@ -145,11 +145,11 @@ class PChip extends StatelessWidget {
 }
 
 /// Segmented control: outline track, the selected segment slides on a spring.
-class Segmented<T> extends StatelessWidget {
+class Segmented<V> extends StatelessWidget {
   const Segmented({super.key, required this.value, required this.options, required this.onChanged});
-  final T value;
-  final List<(T, String)> options;
-  final ValueChanged<T> onChanged;
+  final V value;
+  final List<(V, String)> options;
+  final ValueChanged<V> onChanged;
 
   @override
   Widget build(BuildContext context) {

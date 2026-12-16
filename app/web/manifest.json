@@ -1,11 +1,11 @@
 {
-    "name": "persimon",
-    "short_name": "persimon",
+    "name": "Persimon",
+    "short_name": "Persimon",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#89341C",
+    "description": "A private concierge for rare pieces, remarkable stays and the table everyone wants.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

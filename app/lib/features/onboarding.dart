@@ -101,7 +101,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> with SingleTicker
     await hud(context, task: () => Future.delayed(const Duration(milliseconds: 1100)), done: 'Signed in');
     if (!mounted) return;
     ref.read(memberProvider.notifier).setEmail(provider == 'Apple' ? 'nadia@icloud.com' : 'nadia@gmail.com');
-    context.push('/setup');
+    await context.push('/setup');
   }
 
   @override
@@ -135,7 +135,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> with SingleTicker
             const SizedBox(height: 12),
             step(2, Text('A private concierge for rare pieces, remarkable stays and the table everyone wants.', style: T.body.copyWith(color: const Color(0xD9FFFFFF)))),
             const SizedBox(height: 28),
-            step(3, _AuthButton(label: 'Continue with Apple', bg: P.bg, fg: P.ink, glyph: apple ? Text('', style: TextStyle(fontSize: 20, color: P.ink, fontFamilyFallback: const ['.AppleSystemUIFont', 'SF Pro Text'])) : const Icon(CupertinoIcons.device_phone_portrait, size: 19, color: P.ink), onTap: () => _sso('Apple'))),
+            step(3, _AuthButton(label: 'Continue with Apple', bg: P.bg, fg: P.ink, glyph: apple ? const Text('\uF8FF', style: TextStyle(fontSize: 20, color: P.ink, fontFamilyFallback: ['.AppleSystemUIFont', 'SF Pro Text'])) : const Icon(CupertinoIcons.device_phone_portrait, size: 19, color: P.ink), onTap: () => _sso('Apple'))),
             const SizedBox(height: 10),
             step(4, _AuthButton(label: 'Continue with Google', bg: const Color(0x2EFFFFFF), fg: P.bg, glyph: Text('G', style: T.headline.copyWith(color: P.bg, fontWeight: FontWeight.w700)), onTap: () => _sso('Google'))),
             const SizedBox(height: 10),

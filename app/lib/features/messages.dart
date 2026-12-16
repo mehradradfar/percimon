@@ -84,7 +84,7 @@ class _ThreadCell extends StatelessWidget {
                 Expanded(
                   child: Text.rich(
                     TextSpan(children: [
-                      if (gold) ...[TextSpan(text: 'Elena · '), TextSpan(text: name.replaceFirst('Elena · ', ''), style: TextStyle(color: P.gold, fontWeight: FontWeight.w600))] else TextSpan(text: name),
+                      if (gold) ...[const TextSpan(text: 'Elena · '), TextSpan(text: name.replaceFirst('Elena · ', ''), style: const TextStyle(color: P.gold, fontWeight: FontWeight.w600))] else TextSpan(text: name),
                     ]),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

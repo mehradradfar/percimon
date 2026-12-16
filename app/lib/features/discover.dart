@@ -258,7 +258,7 @@ class _CategoryScreenState extends ConsumerState<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     final all = ref.watch(catalogProvider);
-    var list = Seed.watches.map((id) => all[id]!).where((w) => _brand == 'All' || w.brand == _brand).toList();
+    final list = Seed.watches.map((id) => all[id]!).where((w) => _brand == 'All' || w.brand == _brand).toList();
     if (_sort != 'Featured') {
       int p(CatalogItem x) => x.price == 0 ? 1 << 30 : x.price;
       list.sort((a, b) => _sort.contains('Low') ? p(a) - p(b) : p(b) - p(a));

@@ -81,3 +81,57 @@ jobs:
       - name: Fail if anything failed
         if: env.A != '0' || env.T != '0' || env.B != '0'
         run: exit 1
+
+  # Native builds: check the Swift/Kotlin code, manifests and icons compile.
+  native:
+    needs: check
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            os: ubuntu-latest
+            build: flutter build apk --debug
+          - platform: ios
+            os: macos-latest
+            build: flutter build ios --simulator --debug --no-codesign
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@v4
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build
+        run: |
+          flutter pub get
+          set +e
+          ${{ matrix.build }} > /tmp/native.txt 2>&1; X=$?
+          set -e
+          echo "X=$X" >> "$GITHUB_ENV"
+          tail -n 80 /tmp/native.txt
+      - name: Publish log
+        if: always()
+        working-directory: .
+        run: |
+          rm -rf /tmp/pub && mkdir -p /tmp/pub && cd /tmp/pub
+          { echo "${{ matrix.platform }} build exit ${X:-?} for ${GITHUB_SHA}"; echo; tail -n 200 /tmp/native.txt; } > log.txt
+          git init -q -b ci-${{ matrix.platform }}
+          git config user.name "persimon-ci"
+          git config user.email "ci@persimon.co"
+          git add -A && git commit -qm "${{ matrix.platform }} build ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-${{ matrix.platform }}
+      - name: Fail if the build failed
+        if: env.X != '0'
+        run: exit 1
