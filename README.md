@@ -1,6 +1,16 @@
 # Persimon
 
-Clickable prototype for Persimon, a luxury concierge app: browse curated pieces, stays and experiences, or ask for anything, and a personal concierge handles it from quote to delivery.
+Persimon is a luxury concierge app: browse curated pieces, stays and experiences, or ask for anything, and a personal concierge handles it from quote to delivery.
+
+This repo holds three things:
+
+| Folder | What it is | Served at |
+|---|---|---|
+| `/` | The clickable HTML prototype (v2.3) | `/` |
+| [`cms/`](cms/README.md) | The CMS: Next.js admin for the team (inbox, requests, catalog, members, plans, content) | `/cms/` |
+| [`app/`](app/README.md) | The member app in Flutter, iOS and Android | `/app/` (web preview) |
+
+The CMS and the app share one data model, shaped like the AWS Amplify (Gen 2) models the backend will use. Until the backend exists, both run on the same sample data.
 
 ## Files
 
@@ -55,7 +65,15 @@ The component kit (status bar, nav bar, tab bar, buttons, rows, segmented contro
 
 ## Deploy on Vercel
 
-Import this repo at vercel.com/new. Leave the framework preset as "Other" with no build command; Vercel serves `index.html` from the root, and the lo-fi stays reachable at `/lofi.html`.
+`vercel.json` runs `scripts/vercel-build.sh`. It puts the prototype at `/` (the lo-fi stays at `/lofi.html`), builds the CMS into `/cms/` and the Flutter web preview into `/app/`. Every branch gets its own preview link.
+
+## CI
+
+`.github/workflows/flutter.yml` runs on every push that touches `app/`:
+
+- Analyzes the Flutter app, runs its tests and builds it for the web.
+- Builds the Android and iOS apps.
+- Writes the results and the web build to the `app-preview` branch, and each native build log to `ci-android` and `ci-ios`.
 
 ## Using the prototype
 

@@ -484,7 +484,7 @@ class ActionBar extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(20, 12, 20, 12 + (pad > 0 ? pad - 8 : 8)),
           child: Row(children: [
             if (leading != null) ...[Expanded(child: leading!), const SizedBox(width: 16)],
-            leading == null ? Expanded(child: child) : SizedBox(width: 168, child: child),
+            leading == null ? Expanded(child: child) : SizedBox(width: 196, child: child),
           ]),
         ),
       ),
