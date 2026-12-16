@@ -92,7 +92,7 @@ jobs:
         include:
           - platform: android
             os: ubuntu-latest
-            build: flutter build apk --debug
+            build: flutter build apk --release
           - platform: ios
             os: macos-latest
             build: flutter build ios --simulator --debug --no-codesign
@@ -127,6 +127,8 @@ jobs:
         run: |
           rm -rf /tmp/pub && mkdir -p /tmp/pub && cd /tmp/pub
           { echo "${{ matrix.platform }} build exit ${X:-?} for ${GITHUB_SHA}"; echo; tail -n 200 /tmp/native.txt; } > log.txt
+          # the installable Android app (release build, signed with the debug key until a store key exists)
+          if [ -f "$GITHUB_WORKSPACE/app/build/app/outputs/flutter-apk/app-release.apk" ]; then cp "$GITHUB_WORKSPACE/app/build/app/outputs/flutter-apk/app-release.apk" persimon.apk; fi
           git init -q -b ci-${{ matrix.platform }}
           git config user.name "persimon-ci"
           git config user.email "ci@persimon.co"
