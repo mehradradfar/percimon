@@ -95,7 +95,7 @@ class GlassButton extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: dark ? const Color(0x47000000) : const Color(0xB8FFFFFF),
-                border: Border.all(color: const Color(0x40FFFFFF), width: 0.6),
+                border: Border.all(color: dark ? const Color(0x40FFFFFF) : P.lineStrong, width: dark ? 0.6 : 0.8),
               ),
               child: AnimatedSwitcher(
                 duration: M.quick,

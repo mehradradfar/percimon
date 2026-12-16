@@ -15,7 +15,7 @@ final class MemberState {
   const MemberState({
     this.email = '',
     this.firstName = 'Nadia',
-    this.lastName = 'Karimi',
+    this.lastName = 'Kessler',
     this.plan = Plan.gold,
     this.renews = '12 Jan 2027',
     this.fresh = false,

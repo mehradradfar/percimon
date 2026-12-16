@@ -157,36 +157,29 @@ class _HeroPageState extends State<HeroPage> {
     return CupertinoPageScaffold(
       backgroundColor: P.bg,
       child: Stack(children: [
+        // The photo sits behind the scroll view: it stretches when pulled down and
+        // drifts at half speed when scrolled, while the white sheet slides over it.
+        AnimatedBuilder(
+          animation: _scroll,
+          builder: (_, child) {
+            final o = _scroll.hasClients ? _scroll.offset : 0.0;
+            return Positioned(top: o > 0 ? -o * 0.5 : 0, left: 0, right: 0, height: h + (o < 0 ? -o : 0), child: child!);
+          },
+          child: Photo(widget.image, radius: 0, hero: widget.heroTag),
+        ),
         CustomScrollView(
           controller: _scroll,
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           slivers: [
-            SliverToBoxAdapter(
-              child: AnimatedBuilder(
-                animation: _scroll,
-                builder: (_, child) {
-                  final o = _scroll.hasClients ? _scroll.offset : 0.0;
-                  return SizedBox(
-                    height: h,
-                    child: OverflowBox(
-                      alignment: Alignment.bottomCenter,
-                      maxHeight: h + (o < 0 ? -o : 0),
-                      child: Transform.translate(offset: Offset(0, o > 0 ? o * 0.45 : 0), child: SizedBox(height: h + (o < 0 ? -o : 0), width: double.infinity, child: child)),
-                    ),
-                  );
-                },
-                child: Photo(widget.image, radius: 0, hero: widget.heroTag),
-              ),
-            ),
+            SliverToBoxAdapter(child: SizedBox(height: h - 24)),
             SliverToBoxAdapter(
               child: Container(
-                transform: Matrix4.translationValues(0, -22, 0),
                 decoration: const BoxDecoration(color: P.bg, borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
                 padding: const EdgeInsets.only(top: 22),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: widget.children),
               ),
             ),
-            const SliverToBoxAdapter(child: SizedBox(height: 120)),
+            const SliverFillRemaining(hasScrollBody: false, child: ColoredBox(color: P.bg, child: SizedBox(height: 120))),
           ],
         ),
         // frosted title bar that appears once the photo has scrolled away
