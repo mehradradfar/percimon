@@ -6,7 +6,7 @@ import { useState } from "react";
 import { GripVertical, MapPin, Plus, X } from "lucide-react";
 import { useCms, useRole } from "@/lib/data/store";
 import { useParam } from "@/lib/hooks";
-import { Button, Field, IconButton, Input, PageHeader, Section, Switch, cx } from "@/components/ui";
+import { Button, Card, Field, IconButton, Input, PageHeader, Switch, cx } from "@/components/ui";
 import { Modal } from "@/components/ui/sheet";
 import { canEdit } from "@/lib/access";
 import { slug } from "@/lib/format";
@@ -42,9 +42,9 @@ export default function Cities() {
         ))}
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-[1fr_300px]">
-        <div>
-          <div className="mb-8 flex items-center justify-between gap-4">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="space-y-4">
+          <div className="card flex items-center justify-between gap-4 p-5">
             <div>
               <h2 className="text-[22px] font-semibold">{city.name}</h2>
               <p className="text-[13px] text-ink-2">{city.country}</p>
@@ -55,10 +55,10 @@ export default function Cities() {
             </label>
           </div>
 
-          <Section title="Near you" action={<span className="text-[12px] text-ink-2">Drag to reorder</span>}>
-            <Reorder.Group axis="y" values={city.nearIds} onReorder={(nearIds) => editable && save({ nearIds })} className="divide-y divide-line">
+          <Card title="Near you" description="What members in this city see, in this order. Drag to reorder." flush>
+            <Reorder.Group axis="y" values={city.nearIds} onReorder={(nearIds) => editable && save({ nearIds })} className="divide-y divide-[var(--color-edge)] pb-1">
               {near.map((x) => (
-                <Reorder.Item key={x.id} value={x.id} className="group flex cursor-grab items-center gap-3 bg-white py-2.5 active:cursor-grabbing" whileDrag={{ scale: 1.02, boxShadow: "var(--shadow-float)", borderRadius: 12 }}>
+                <Reorder.Item key={x.id} value={x.id} className="group flex cursor-grab items-center gap-3 bg-surface px-5 py-2.5 active:cursor-grabbing" whileDrag={{ scale: 1.02, boxShadow: "var(--shadow-float)", borderRadius: 12 }}>
                   <GripVertical className="size-4 shrink-0 text-ink-3" />
                   <img src={x.image} alt="" className="size-11 rounded-[10px] object-cover" draggable={false} />
                   <div className="min-w-0 flex-1">
@@ -69,27 +69,27 @@ export default function Cities() {
                 </Reorder.Item>
               ))}
             </Reorder.Group>
-            {!near.length && <p className="py-4 text-[14px] text-ink-2">Nothing yet. Add services below.</p>}
-          </Section>
+            {!near.length && <p className="px-5 py-4 text-[14px] text-ink-2">Nothing yet. Add services below.</p>}
+          </Card>
 
           {editable && (
-            <Section title="Add to Near you">
+            <Card title="Add to Near you" description="Services in this city, or available anywhere.">
               {candidates.length ? (
                 <div className="flex flex-wrap gap-2">
                   {candidates.map((x) => (
                     <button key={x.id} onClick={() => save({ nearIds: [...city.nearIds, x.id] }, `Added to ${city.name}`)}
-                      className="flex items-center gap-2 rounded-full py-1 pr-3.5 pl-1 text-[13px] shadow-[inset_0_0_0_1px_var(--color-line-strong)] transition hover:text-tint hover:shadow-[inset_0_0_0_1px_var(--color-tint)]">
+                      className="flex items-center gap-2 rounded-full bg-surface py-1 pr-3.5 pl-1 text-[13px] shadow-[inset_0_0_0_1px_var(--color-line-strong)] transition hover:text-tint hover:shadow-[inset_0_0_0_1px_var(--color-tint)]">
                       <img src={x.image} alt="" className="size-7 rounded-full object-cover" />{x.name}<Plus className="size-3.5" />
                     </button>
                   ))}
                 </div>
               ) : <p className="text-[14px] text-ink-2">Every service for {city.name} is already in the list. New ones are added in Services.</p>}
-            </Section>
+            </Card>
           )}
         </div>
 
-        <div className="lg:sticky lg:top-10 lg:self-start">
-          <div className="label mb-3 text-center">In the app</div>
+        <div className="card p-5 lg:sticky lg:top-8">
+          <div className="mb-4 text-[13px] font-semibold">In the app</div>
           <div className="mx-auto w-[270px] overflow-hidden rounded-[34px] bg-white px-4 pt-5 pb-6 shadow-[0_0_0_8px_#1C1C1E,var(--shadow-float)]">
             <div className="flex items-baseline justify-between">
               <div className="text-[17px] font-semibold tracking-[-0.02em]">In {city.name}</div>

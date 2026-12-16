@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { UserPlus } from "lucide-react";
 import { useCms, useMe } from "@/lib/data/store";
-import { Avatar, Button, Field, Input, PageHeader, Section, Select, Status } from "@/components/ui";
+import { Avatar, Button, Card, Field, Input, PageHeader, Select, Status } from "@/components/ui";
 import { Confirm, Modal } from "@/components/ui/sheet";
 import { ROLE_INFO, ROLE_LABEL } from "@/lib/access";
 import type { Role, Staff } from "@/lib/data/types";
@@ -18,10 +18,10 @@ export default function Team() {
   return (
     <div>
       <PageHeader title="Team" subtitle="Who can sign in to the CMS, and what they can do." actions={<Button variant="primary" icon={<UserPlus className="size-4" />} onClick={() => setInviting(true)}>Invite</Button>} />
-      <Section>
-        <ul className="divide-y divide-line">
+      <Card title="People" description={`${s.staff.length} on the team`} flush className="mb-4">
+        <ul className="divide-y divide-[var(--color-edge)]">
           {s.staff.map((x) => (
-            <li key={x.id} className="flex flex-wrap items-center gap-4 py-4">
+            <li key={x.id} className="flex flex-wrap items-center gap-4 px-5 py-3.5">
               <Avatar name={x.name} image={x.avatar} size={40} online={x.online} />
               <div className="min-w-[180px] flex-1">
                 <div className="text-[15px] font-medium">{x.name}{x.id === me?.id && <span className="ml-2 text-[12px] text-ink-3">You</span>}</div>
@@ -35,14 +35,14 @@ export default function Team() {
             </li>
           ))}
         </ul>
-      </Section>
-      <Section title="Roles">
+      </Card>
+      <Card title="Roles" description="What each role can open in the CMS.">
         <dl className="grid gap-6 md:grid-cols-3">
           {(["admin", "concierge", "editor"] as Role[]).map((r) => (
             <div key={r}><dt className="text-[14px] font-semibold">{ROLE_LABEL[r]}</dt><dd className="mt-1 text-[13px] text-ink-2">{ROLE_INFO[r]}</dd></div>
           ))}
         </dl>
-      </Section>
+      </Card>
       <Invite open={inviting} onClose={() => setInviting(false)} />
       <Confirm open={!!removing} onClose={() => setRemoving(null)} onConfirm={() => removing && s.remove("staff", removing.id, `${removing.name} removed`)} title={`Remove ${removing?.name}?`} text="They can no longer sign in. Their conversations stay assigned until you move them." action="Remove" />
     </div>

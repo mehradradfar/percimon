@@ -6,7 +6,7 @@ import { Download } from "lucide-react";
 import { motion } from "motion/react";
 import { useCms } from "@/lib/data/store";
 import { useParam } from "@/lib/hooks";
-import { Avatar, Button, Field, HexAvatar, Input, PageHeader, PlanBadge, PLAN_COLORS, Search, Segmented, Select, Status, TagInput, Textarea, cx } from "@/components/ui";
+import { Avatar, Button, Field, HexAvatar, Input, PageHeader, PlanBadge, PLAN_COLORS, Search, Select, Status, Tabs, TagInput, Textarea, cx } from "@/components/ui";
 import { Drawer, Modal } from "@/components/ui/sheet";
 import { Group, SpecEditor, useDraft } from "@/components/catalog";
 import { date, eur, money, usd } from "@/lib/format";
@@ -34,28 +34,35 @@ export default function Members() {
     <div>
       <PageHeader title="Members" subtitle={`${members.filter((m) => m.plan).length} with a plan · ${members.filter((m) => !m.plan).length} registered without one`}
         actions={<Button icon={<Download className="size-4" />} onClick={exportCsv}>Export</Button>} />
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <Segmented size="sm" value={plan} onChange={setPlan} options={[{ value: "all", label: "All" }, { value: "gold", label: "Gold" }, { value: "platinum", label: "Platinum" }, { value: "black", label: "Black" }, { value: "none", label: "No plan" }]} />
-        <Search value={q} onChange={setQ} placeholder="Search members" className="w-[260px]" />
+      <div className="card overflow-hidden">
+        <Tabs value={plan} onChange={setPlan} tabs={[
+          { value: "all", label: "All", count: members.length },
+          { value: "gold", label: "Gold", count: members.filter((m) => m.plan === "gold").length },
+          { value: "platinum", label: "Platinum", count: members.filter((m) => m.plan === "platinum").length },
+          { value: "black", label: "Black", count: members.filter((m) => m.plan === "black").length },
+          { value: "none", label: "No plan", count: members.filter((m) => !m.plan).length },
+        ]} />
+        <div className="flex items-center gap-3 px-4 py-3"><Search value={q} onChange={setQ} placeholder="Search by name, email or city" className="w-[320px]" /></div>
+        <table className="w-full text-[14px]">
+          <thead><tr><th className="th">Member</th><th className="th">Plan</th><th className="th hidden md:table-cell">City</th><th className="th hidden lg:table-cell">Concierge</th><th className="th">Identity</th><th className="th text-right">Renews</th></tr></thead>
+          <tbody className="divide-y divide-[var(--color-edge)]">
+            {list.map((m, i) => {
+              const c = staff.find((x) => x.id === m.conciergeId);
+              return (
+                <motion.tr key={m.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.015 }} onClick={() => setId(m.id)} className="row">
+                  <td className="td"><div className="flex items-center gap-3"><HexAvatar name={m.name} plan={m.plan} size={32} /><div><div className="font-medium">{m.name}</div><div className="text-[12px] text-ink-2">{m.email}</div></div></div></td>
+                  <td className="td">{m.plan ? <PlanBadge plan={m.plan} /> : <Status tone="orange">New, no plan</Status>}</td>
+                  <td className="td hidden text-ink-2 md:table-cell">{m.city}</td>
+                  <td className="td hidden lg:table-cell">{c ? <span className="flex items-center gap-2"><Avatar name={c.name} image={c.avatar} size={20} />{c.name.split(" ")[0]}</span> : <span className="text-ink-3">—</span>}</td>
+                  <td className="td"><Status tone={KYC_STATUS[m.kyc].tone}>{KYC_STATUS[m.kyc].label}</Status></td>
+                  <td className="td text-right">{m.renews ? (m.status === "lapsed" ? <Status tone="red">Lapsed {date(m.renews)}</Status> : <span className="text-ink-2">{date(m.renews)}</span>) : "—"}</td>
+                </motion.tr>
+              );
+            })}
+          </tbody>
+        </table>
+        {!list.length && <p className="px-5 py-8 text-center text-[13px] text-ink-2">No members match.</p>}
       </div>
-      <table className="w-full text-left text-[14px]">
-        <thead className="text-[12px] text-ink-2"><tr className="hairline"><th className="py-2 font-medium">Member</th><th className="font-medium">Plan</th><th className="hidden font-medium md:table-cell">City</th><th className="hidden font-medium lg:table-cell">Concierge</th><th className="font-medium">Identity</th><th className="text-right font-medium">Renews</th></tr></thead>
-        <tbody className="divide-y divide-line">
-          {list.map((m, i) => {
-            const c = staff.find((x) => x.id === m.conciergeId);
-            return (
-              <motion.tr key={m.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.015 }} onClick={() => setId(m.id)} className="cursor-pointer transition hover:bg-tint-wash/50">
-                <td className="py-3"><div className="flex items-center gap-3"><HexAvatar name={m.name} plan={m.plan} size={32} /><div><div className="font-medium">{m.name}</div><div className="text-[12px] text-ink-2">{m.email}</div></div></div></td>
-                <td>{m.plan ? <PlanBadge plan={m.plan} /> : <Status tone="orange">New, no plan</Status>}</td>
-                <td className="hidden text-ink-2 md:table-cell">{m.city}</td>
-                <td className="hidden lg:table-cell">{c ? <span className="flex items-center gap-2"><Avatar name={c.name} image={c.avatar} size={20} />{c.name.split(" ")[0]}</span> : <span className="text-ink-3">—</span>}</td>
-                <td><Status tone={KYC_STATUS[m.kyc].tone}>{KYC_STATUS[m.kyc].label}</Status></td>
-                <td className={cx("text-right", m.status === "lapsed" ? "font-medium text-red" : "text-ink-2")}>{m.renews ? (m.status === "lapsed" ? "Lapsed " : "") + date(m.renews) : "—"}</td>
-              </motion.tr>
-            );
-          })}
-        </tbody>
-      </table>
       <MemberDrawer member={members.find((m) => m.id === id) ?? null} onClose={() => setId(null)} />
     </div>
   );
@@ -74,7 +81,7 @@ function MemberDrawer({ member, onClose }: { member: Member | null; onClose: () 
   return (
     <Drawer open={!!member} onClose={onClose} eyebrow={`Member ${draft.memberNo}`} title={draft.name} width={600}
       footer={<><div className="flex-1" /><Button onClick={onClose}>{dirty ? "Discard" : "Close"}</Button><Button variant="primary" disabled={!dirty} onClick={() => s.upsert("members", draft, `${draft.name} saved`)}>Save</Button></>}>
-      <div className="relative mb-8 overflow-hidden rounded-[18px] p-5 text-white" style={{ background: plan ? `linear-gradient(135deg, ${PLAN_COLORS[plan.id][0]}, ${PLAN_COLORS[plan.id][1]})` : "linear-gradient(135deg,#F4EDEA,#E9DCD6)" }}>
+      <div className="relative overflow-hidden rounded-[14px] p-5 text-white shadow-[var(--shadow-card)]" style={{ background: plan ? `linear-gradient(135deg, ${PLAN_COLORS[plan.id][0]}, ${PLAN_COLORS[plan.id][1]})` : "linear-gradient(135deg,#F4EDEA,#E9DCD6)" }}>
         <div className={cx("flex items-start justify-between", !plan && "text-ink")}>
           <div>
             <div className="text-[11px] font-semibold tracking-[0.12em] uppercase opacity-80">{plan ? `◆ ${plan.name} member` : "Registered · no plan"}</div>

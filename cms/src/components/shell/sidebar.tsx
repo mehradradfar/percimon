@@ -53,14 +53,14 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, "")));
 
   return (
-    <aside className="sticky top-0 flex h-dvh w-[68px] shrink-0 flex-col shadow-[inset_-0.5px_0_0_var(--color-line)] lg:w-[244px]">
+    <aside className="sticky top-0 flex h-dvh w-[68px] shrink-0 flex-col lg:w-[240px]">
       <div className="flex h-16 items-center gap-2.5 px-5">
         <Logo size={24} />
         <span className="hidden text-[15px] font-semibold tracking-[-0.02em] lg:block">Persimon</span>
         <span className="hidden text-[15px] font-normal text-ink-3 lg:block">CMS</span>
       </div>
 
-      <button onClick={onSearch} className="mx-3 mb-3 flex h-9 items-center gap-2 rounded-full px-3 text-[13px] text-ink-3 shadow-[inset_0_0_0_1px_var(--color-line)] transition hover:text-ink-2 hover:shadow-[inset_0_0_0_1px_var(--color-line-strong)]">
+      <button onClick={onSearch} className="mx-3 mb-4 flex h-9 items-center gap-2 rounded-[10px] bg-surface px-3 text-[13px] text-ink-3 shadow-[var(--shadow-card)] transition hover:text-ink-2">
         <Search className="size-4 shrink-0" />
         <span className="hidden flex-1 text-left lg:block">Search</span>
         <kbd className="hidden font-sans text-[11px] lg:block">⌘K</kbd>
@@ -77,8 +77,8 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
                 const on = active(i.href);
                 return (
                   <Link key={i.href} href={i.href} title={i.label}
-                    className={cx("relative flex h-9 items-center gap-3 rounded-[10px] px-3 text-[14px] transition-colors", on ? "font-semibold text-tint" : "text-ink hover:text-tint")}>
-                    {on && <motion.span layoutId="nav-on" className="absolute inset-0 rounded-[10px] bg-tint-wash" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+                    className={cx("relative flex h-9 items-center gap-3 rounded-[10px] px-3 text-[14px] transition-colors", on ? "font-semibold text-ink" : "text-ink/80 hover:bg-ink/[.04] hover:text-ink")}>
+                    {on && <motion.span layoutId="nav-on" className="absolute inset-0 rounded-[10px] bg-surface shadow-[var(--shadow-card)]" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
                     <i.icon className={cx("relative size-[18px] shrink-0", on ? "text-tint" : "text-ink-2")} />
                     <span className="relative hidden flex-1 truncate lg:block">{i.label}</span>
                     <span className="relative hidden lg:block"><Count n={i.count ?? 0} /></span>
@@ -106,7 +106,7 @@ function UserMenu() {
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
-        <button className="m-3 flex items-center gap-2.5 rounded-[12px] p-2 text-left transition hover:bg-tint-wash">
+        <button className="m-3 flex items-center gap-2.5 rounded-[12px] p-2 text-left transition hover:bg-surface hover:shadow-[var(--shadow-card)]">
           <Avatar name={me.name} image={me.avatar} size={30} online={me.online} />
           <span className="hidden min-w-0 flex-1 lg:block">
             <span className="block truncate text-[13px] font-semibold">{me.name}</span>

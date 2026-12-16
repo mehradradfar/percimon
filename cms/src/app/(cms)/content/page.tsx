@@ -5,7 +5,7 @@ import { AnimatePresence, motion, Reorder } from "motion/react";
 import { useState } from "react";
 import { ChevronDown, GripVertical, MapPin, Plus, X } from "lucide-react";
 import { useCms, useRole } from "@/lib/data/store";
-import { Field, IconButton, Input, PageHeader, Segmented, Select, Switch, cx } from "@/components/ui";
+import { Card, Field, IconButton, Input, PageHeader, Segmented, Select, Switch, cx } from "@/components/ui";
 import { ImagePicker } from "@/components/ui/sheet";
 import { PlanCard } from "@/components/plan-card";
 import { canEdit } from "@/lib/access";
@@ -26,10 +26,11 @@ export default function Content() {
   return (
     <div>
       <PageHeader title="Home content" subtitle="The sections on Discover, the first tab of the app. Drag to reorder; changes go live straight away." />
-      <div className="grid gap-14 lg:grid-cols-[1fr_330px]">
-        <Reorder.Group axis="y" values={s.sections.map((x) => x.id)} onReorder={(ids) => editable && s.reorder("sections", ids)} className="divide-y divide-line">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_354px]">
+        <Card title="Sections on Discover" description="Drag to reorder. Switch a section off to hide it." flush>
+        <Reorder.Group axis="y" values={s.sections.map((x) => x.id)} onReorder={(ids) => editable && s.reorder("sections", ids)} className="divide-y divide-[var(--color-edge)] pb-1">
           {s.sections.map((sec) => (
-            <Reorder.Item key={sec.id} value={sec.id} className="bg-white" whileDrag={{ scale: 1.015, boxShadow: "var(--shadow-float)", borderRadius: 14 }}>
+            <Reorder.Item key={sec.id} value={sec.id} className="bg-surface px-5" whileDrag={{ scale: 1.015, boxShadow: "var(--shadow-float)", borderRadius: 14 }}>
               <div className="flex items-center gap-3 py-3.5">
                 <GripVertical className="size-4 shrink-0 cursor-grab text-ink-3" />
                 <button onClick={() => setOpen(open === sec.id ? null : sec.id)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
@@ -58,9 +59,10 @@ export default function Content() {
             </Reorder.Item>
           ))}
         </Reorder.Group>
+        </Card>
 
-        <div className="lg:sticky lg:top-10 lg:self-start">
-          <div className="mb-3 flex justify-center"><Segmented size="sm" value={as} onChange={setAs} options={[{ value: "member", label: "Gold member" }, { value: "new", label: "New member" }]} /></div>
+        <div className="card p-4 lg:sticky lg:top-8">
+          <div className="mb-3 flex items-center justify-between"><span className="text-[13px] font-semibold">Preview</span><Segmented size="sm" value={as} onChange={setAs} options={[{ value: "member", label: "Gold member" }, { value: "new", label: "New member" }]} /></div>
           <Phone as={as} />
         </div>
       </div>

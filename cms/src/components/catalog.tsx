@@ -15,8 +15,8 @@ export function CatalogCard({ image, eyebrow, title, price, status, access, feat
   return (
     <motion.button layout onClick={onClick} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }}
       transition={{ delay: Math.min(index, 12) * 0.025, type: "spring", stiffness: 420, damping: 36 }}
-      className="group text-left">
-      <div className="relative overflow-hidden rounded-[14px]">
+      className="group card overflow-hidden p-2 text-left transition-shadow hover:shadow-[var(--shadow-card-hover)]">
+      <div className="relative overflow-hidden rounded-[10px]">
         <img src={image} alt="" className={cx("aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.035]", status !== "published" && "opacity-60 saturate-50")} />
         {featured && <span className="absolute top-2 left-2 grid size-6 place-items-center rounded-full bg-white/90 text-gold shadow backdrop-blur"><Star className="size-3.5 fill-current" /></span>}
         {access !== "all" && (
@@ -25,7 +25,7 @@ export function CatalogCard({ image, eyebrow, title, price, status, access, feat
           </span>
         )}
       </div>
-      <div className="mt-2.5 px-0.5">
+      <div className="px-1.5 pt-2.5 pb-1">
         <div className="eyebrow">{eyebrow}</div>
         <div className="mt-0.5 truncate text-[14px] font-medium group-hover:text-tint">{title}</div>
         <div className="mt-0.5 flex items-center justify-between gap-2">
@@ -66,11 +66,23 @@ export function useDraft<T extends { id: string }>(source: T | null) {
 }
 
 /** Labelled group inside an editor, separated by space rather than boxes. */
-export function Group({ title, children, aside }: { title: string; children: ReactNode; aside?: ReactNode }) {
+export function Group({ title, children, aside, description }: { title: string; children: ReactNode; aside?: ReactNode; description?: ReactNode }) {
   return (
-    <div className="mt-8 first:mt-0">
-      <div className="mb-3 flex items-center justify-between"><h3 className="text-[15px] font-semibold">{title}</h3>{aside}</div>
-      {children}
+    <section className="card">
+      <header className="flex items-start justify-between gap-3 px-5 pt-4 pb-3">
+        <div><h3 className="text-[15px] font-semibold">{title}</h3>{description && <p className="mt-0.5 text-[13px] text-ink-2">{description}</p>}</div>{aside}
+      </header>
+      <div className="px-5 pb-5">{children}</div>
+    </section>
+  );
+}
+
+/** Toolbar card above a list: tabs on top, filters below. */
+export function Toolbar({ tabs, children }: { tabs?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="card mb-4 overflow-hidden">
+      {tabs}
+      {children && <div className="flex flex-wrap items-center gap-3 px-4 py-3">{children}</div>}
     </div>
   );
 }

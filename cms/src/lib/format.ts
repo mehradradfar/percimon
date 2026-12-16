@@ -33,3 +33,11 @@ export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export const slug = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 40);
+
+/** 45 → "45m", 130 → "2h", 3000 → "2d": for waiting times. */
+export function mins(n: number) {
+  const m = Math.max(0, Math.round(n));
+  if (m < 60) return `${m}m`;
+  if (m < 60 * 24) return `${Math.floor(m / 60)}h`;
+  return `${Math.floor(m / 1440)}d`;
+}

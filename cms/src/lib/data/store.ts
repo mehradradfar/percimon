@@ -100,7 +100,7 @@ export const useCms = create<CmsState>()(
           const message: Message = { ...m, id: uid("m"), at: now() };
           set((s) => ({
             conversations: s.conversations.map((c) =>
-              c.id === conversationId ? { ...c, messages: [...c.messages, message], unread: m.from === "member" ? c.unread + 1 : 0 } : c),
+              c.id === conversationId ? { ...c, messages: [...c.messages, message], unread: m.from === "member" ? c.unread + 1 : 0, status: m.from === "member" ? "open" : c.status } : c),
           }));
           void backend.sendMessage(conversationId, message);
           if (m.kind === "quote" && m.quote) {

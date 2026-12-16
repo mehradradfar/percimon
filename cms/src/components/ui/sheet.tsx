@@ -23,17 +23,17 @@ export function Drawer({ open, onClose, title, eyebrow, children, footer, width 
             </Dialog.Overlay>
             <Dialog.Content asChild aria-describedby={undefined}>
               <motion.aside
-                className="fixed top-2 right-2 bottom-2 z-50 flex max-w-[calc(100vw-16px)] flex-col overflow-hidden rounded-[18px] bg-white shadow-[var(--shadow-pop)] outline-none"
+                className="fixed top-2 right-2 bottom-2 z-50 flex max-w-[calc(100vw-16px)] flex-col overflow-hidden rounded-[18px] bg-canvas shadow-[var(--shadow-pop)] outline-none"
                 style={{ width }} initial={{ x: width + 40 }} animate={{ x: 0 }} exit={{ x: width + 40 }} transition={spring}>
-                <div className="flex items-start justify-between gap-3 px-6 pt-5 pb-4">
+                <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
                   <div className="min-w-0">
                     {eyebrow && <div className="eyebrow mb-1">{eyebrow}</div>}
                     <Dialog.Title className="truncate text-[20px] font-semibold tracking-[-0.02em]">{title}</Dialog.Title>
                   </div>
                   <Dialog.Close asChild><IconButton label="Close"><X className="size-4" /></IconButton></Dialog.Close>
                 </div>
-                <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-6 pb-8">{children}</div>
-                {footer && <div className="flex items-center justify-end gap-2 px-6 py-4 shadow-[inset_0_0.5px_0_var(--color-line)]">{footer}</div>}
+                <div className="scroll-thin min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-6">{children}</div>
+                {footer && <div className="flex items-center justify-end gap-2 bg-surface px-5 py-3.5 shadow-[0_-1px_0_var(--color-edge)]">{footer}</div>}
               </motion.aside>
             </Dialog.Content>
           </Dialog.Portal>

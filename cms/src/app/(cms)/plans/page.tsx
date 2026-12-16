@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useCms, useRole } from "@/lib/data/store";
-import { Button, Field, Input, ListEditor, PageHeader, Section, Segmented, cx } from "@/components/ui";
+import { Button, Card, Field, Input, ListEditor, PageHeader, Segmented, cx } from "@/components/ui";
 import { PlanCard } from "@/components/plan-card";
 import { useDraft } from "@/components/catalog";
 import { canEdit } from "@/lib/access";
@@ -23,11 +23,11 @@ export default function Plans() {
       <PageHeader title="Plans" subtitle="Gold, Platinum and Black are yearly subscriptions. What you write here is what members read on the plan cards."
         actions={editable && dirty ? <><Button onClick={reset}>Discard</Button><Button variant="primary" onClick={() => s.upsert("plans", draft, `${draft.name} plan saved`)}>Save {draft.name}</Button></> : undefined} />
 
-      <div className="mb-10 grid grid-cols-3 gap-6">
+      <div className="mb-4 grid grid-cols-3 gap-3">
         {s.plans.map((p) => {
           const n = s.members.filter((m) => m.plan === p.id && m.status !== "lapsed").length;
           return (
-            <button key={p.id} onClick={() => setId(p.id)} className={cx("rounded-[14px] p-4 text-left transition", p.id === id ? "shadow-[inset_0_0_0_1.5px_var(--color-tint)]" : "shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1px_var(--color-line-strong)]")}>
+            <button key={p.id} onClick={() => setId(p.id)} className={cx("card p-4 text-left transition-shadow", p.id === id ? "shadow-[0_0_0_1.5px_var(--color-tint),var(--shadow-card)]" : "hover:shadow-[var(--shadow-card-hover)]")}>
               <div className="text-[13px] font-semibold">{p.name}</div>
               <div className="tabular mt-1 text-[22px] font-semibold tracking-[-0.02em]">{n} <span className="text-[13px] font-normal text-ink-2">members</span></div>
               <div className="text-[12px] text-ink-2">{usd(n * p.priceYearly)} a year</div>
@@ -36,9 +36,9 @@ export default function Plans() {
         })}
       </div>
 
-      <div className="grid gap-14 lg:grid-cols-[1fr_auto]">
-        <fieldset disabled={!editable} className="min-w-0">
-          <Section title={`${draft.name} plan`}>
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <fieldset disabled={!editable} className="min-w-0 space-y-4">
+          <Card title={`${draft.name} plan`} description="Price and reply promise">
             <div className="grid grid-cols-2 gap-4">
               <Field label="Price a year (USD)" hint={`Billed yearly. ${members} members renew at the new price.`}>
                 <Input inputMode="decimal" value={draft.priceYearly} onChange={(e) => set({ priceYearly: Number(e.target.value.replace(/[^\d]/g, "")) || 0 })} />
@@ -47,14 +47,14 @@ export default function Plans() {
                 <Input type="number" min={1} value={draft.replyMinutes} onChange={(e) => set({ replyMinutes: Number(e.target.value) })} />
               </Field>
             </div>
-          </Section>
-          <Section title="Services on the card" action={<span className="text-[12px] text-ink-2">Drag to reorder · up to 8</span>}>
+          </Card>
+          <Card title="Services on the card" description="Drag to reorder · up to 8">
             <ListEditor value={draft.services} onChange={(services) => set({ services })} max={8} placeholder="Add a service" />
-          </Section>
+          </Card>
           {!editable && <p className="text-[13px] text-ink-2">Only admins can change plans.</p>}
         </fieldset>
-        <div className="lg:sticky lg:top-10 lg:self-start">
-          <div className="label mb-3 text-center">In the app</div>
+        <div className="card p-5 lg:sticky lg:top-8">
+          <div className="mb-4 text-[13px] font-semibold">In the app</div>
           <div className="rounded-[36px] bg-white p-3 shadow-[0_0_0_8px_#1C1C1E,var(--shadow-float)]">
             <PlanCard id={draft.id} name={draft.name} price={draft.priceYearly} services={draft.services} current={id === "gold"} />
           </div>

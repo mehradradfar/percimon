@@ -8,8 +8,8 @@ Built with Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, Mot
 
 | Area | What the team does there | Roles |
 |---|---|---|
-| Overview | Who is waiting, past the reply promise, open requests, plan revenue | All |
-| Inbox | Live chat with members: replies, internal notes, saved replies, quotes, sharing products and services | Admin, Concierge |
+| Overview | A to-do list with the action on each row (Reply, Assign to me, Verify), then numbers and activity | All |
+| Inbox | Queues: Needs reply, Mine, Unassigned, Done. Replies, internal notes, saved replies, quotes, sharing | Admin, Concierge |
 | Requests | Board from Requested → Quoted → Paid → Delivered (drag cards), assignment, timeline | Admin, Concierge |
 | Members | Plans, renewals, concierge, preferences, notes, CSV export | Admin, Concierge |
 | Orders | Payments, deposits, refunds | Admin (Concierge views) |
@@ -20,6 +20,18 @@ Built with Next.js 16 (App Router, static export), React 19, Tailwind CSS 4, Mot
 | Notifications | Push messages by plan and city, lock-screen preview | Admin, Editor |
 | Plans | Gold $1,000, Platinum $3,000, Black $10,000 a year; the services on each card | Admin (Editor views) |
 | Team / Settings | Roles, invites, identity-check limit, contact details, saved replies | Admin |
+
+## Layout
+
+Warm canvas (`#F6F3F0`) with white cards, so related things read as one group. The pieces live in `src/components/ui`:
+
+- `Card`: a titled group, optionally with an action and a footer. Drawers stack cards on the canvas too.
+- `Tabs`: queues and filters with counts (Needs reply 4, Drafts 1).
+- `StatCard`: four at most per page, each opens the list behind it.
+- `Annotated`: settings with the explanation on the left and the fields on the right.
+- `Status`: soft tinted pill with a dot.
+
+Shortcuts: `?new=1` opens the create form on Products, Requests and Notifications, which Overview's quick actions use.
 
 ## Run it
 

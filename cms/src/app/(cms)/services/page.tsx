@@ -6,9 +6,9 @@ import { useMemo, useState } from "react";
 import { ConciergeBell, Plus } from "lucide-react";
 import { useCms, useRole } from "@/lib/data/store";
 import { useParam } from "@/lib/hooks";
-import { Button, ChipSelect, Empty, Field, Input, ListEditor, PageHeader, Search, Segmented, Select } from "@/components/ui";
+import { Button, ChipSelect, Empty, Field, Input, ListEditor, PageHeader, Search, Segmented, Select, Tabs } from "@/components/ui";
 import { Confirm, Drawer, ImagePicker } from "@/components/ui/sheet";
-import { AppPreview, CatalogCard, Group, useDraft } from "@/components/catalog";
+import { AppPreview, CatalogCard, Group, Toolbar, useDraft } from "@/components/catalog";
 import { canEdit } from "@/lib/access";
 import { slug } from "@/lib/format";
 import { ACCESS_LABEL } from "@/lib/status";
@@ -38,13 +38,16 @@ export default function Services() {
     <div>
       <PageHeader title="Services and events" subtitle="Experiences members book through their concierge. Each city's “Near you” list is set in Cities."
         actions={editable && <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setFresh({ id: "", kind: "service", name: "", category: "Dining", cityId: cities[0]?.id ?? null, location: cities[0]?.name ?? "", meta: "", priceFrom: 0, priceLabel: "", unit: "Guests", defaultQty: 2, includes: [], image: img("chef"), status: "draft", access: "all", complimentaryFor: [], updatedAt: new Date().toISOString() })}>New service</Button>} />
-      <div className="mb-7 flex flex-wrap items-center gap-3">
-        <Segmented size="sm" value={kind} onChange={setKind} options={[{ value: "all", label: "All" }, { value: "service", label: "Services" }, { value: "event", label: "Events" }]} />
-        <Select label="City" value={city} onChange={setCity} className="w-[160px]" options={[{ value: "all", label: "All cities" }, ...cities.map((c) => ({ value: c.id, label: c.name })), { value: "anywhere", label: "Anywhere" }]} />
-        <Search value={q} onChange={setQ} placeholder="Search services" className="w-[240px]" />
-      </div>
+      <Toolbar tabs={<Tabs value={kind} onChange={setKind} tabs={[
+        { value: "all", label: "All", count: services.length },
+        { value: "service", label: "Services", count: services.filter((x) => x.kind === "service").length },
+        { value: "event", label: "Events", count: services.filter((x) => x.kind === "event").length },
+      ]} />}>
+        <Select label="City" value={city} onChange={setCity} className="w-[170px]" options={[{ value: "all", label: "All cities" }, ...cities.map((c) => ({ value: c.id, label: c.name })), { value: "anywhere", label: "Anywhere" }]} />
+        <Search value={q} onChange={setQ} placeholder="Search services" className="ml-auto w-[260px]" />
+      </Toolbar>
       {list.length ? (
-        <div className="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
           <AnimatePresence>
             {list.map((x, i) => <CatalogCard key={x.id} index={i} image={x.image} eyebrow={`${x.kind === "event" ? "Event" : x.category} · ${x.location}`} title={x.name} price={x.priceLabel} status={x.status} access={x.access} onClick={() => setId(x.id)} />)}
           </AnimatePresence>
@@ -77,8 +80,8 @@ function ServiceEditor({ service, editable, onClose, onCreated }: { service: Ser
         <Button variant="primary" disabled={(!dirty && !isNew) || !draft.name.trim()} onClick={save}>{isNew ? "Add" : "Save"}</Button>
       </> : <span className="text-[13px] text-ink-2">View only for your role</span>}>
       <fieldset disabled={!editable} className="min-w-0">
-        <div className="grid gap-8 md:grid-cols-[1fr_220px]">
-          <div>
+        <div className="grid items-start gap-3 md:grid-cols-[minmax(0,1fr)_250px]">
+          <div className="space-y-3">
             <Group title="Photo"><ImagePicker value={[draft.image]} max={1} onChange={(v) => set({ image: v.at(-1) ?? img("chef") })} aspect="16/10" /></Group>
             <Group title="Details">
               <div className="grid grid-cols-2 gap-4">
@@ -110,8 +113,8 @@ function ServiceEditor({ service, editable, onClose, onCreated }: { service: Ser
               </div>
             </Group>
           </div>
-          <div className="md:sticky md:top-0 md:self-start">
-            <div className="label mb-3 text-center">In the app</div>
+          <div className="card p-4 md:sticky md:top-0">
+            <div className="mb-3 text-[13px] font-semibold">In the app</div>
             <AppPreview image={draft.image} eyebrow={`${draft.kind === "event" ? "Event" : draft.category} · ${draft.location}`} title={draft.name}
               price={draft.complimentaryFor.length ? `Included with ${draft.complimentaryFor[0][0].toUpperCase() + draft.complimentaryFor[0].slice(1)}` : draft.priceLabel}
               locked={draft.access === "all" ? undefined : draft.access === "black" ? "Black" : "Platinum"} />

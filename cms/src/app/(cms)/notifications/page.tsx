@@ -2,11 +2,11 @@
 
 import { img } from "@/lib/asset";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, Send } from "lucide-react";
 import { useCms, useRole } from "@/lib/data/store";
 import { useParam } from "@/lib/hooks";
-import { Button, Field, Input, Logo, PageHeader, Segmented, Select, Status, Textarea, cx } from "@/components/ui";
+import { Button, Card, Field, Input, Logo, PageHeader, Select, Status, Tabs, Textarea, cx } from "@/components/ui";
 import { Confirm, Drawer } from "@/components/ui/sheet";
 import { useDraft } from "@/components/catalog";
 import { canEdit } from "@/lib/access";
@@ -25,27 +25,37 @@ export default function Notifications() {
   const editable = canEdit(useRole(), "notifications");
   const [id, setId] = useParam("id");
   const [fresh, setFresh] = useState<Campaign | null>(null);
+  const [f, setF] = useState<"all" | Campaign["status"]>("all");
+  const [isNew, setNew] = useParam("new");
+  const blank = (): Campaign => ({ id: "", title: "", body: "", audience: "everyone", city: "All cities", link: "persimon://discover", status: "draft", sendAt: new Date(Date.now() + 86400000).toISOString() });
+  useEffect(() => { if (isNew === "1" && editable) { setFresh(blank()); setNew(null); } }, [isNew]); // eslint-disable-line react-hooks/exhaustive-deps
   const list = [...s.campaigns].sort((a, b) => +new Date(b.sendAt) - +new Date(a.sendAt));
 
   return (
     <div>
       <PageHeader title="Notifications" subtitle="Push messages to members' phones. Keep them rare and worth opening."
-        actions={editable && <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setFresh({ id: "", title: "", body: "", audience: "everyone", city: "All cities", link: "persimon://discover", status: "draft", sendAt: new Date(Date.now() + 86400000).toISOString() })}>New notification</Button>} />
-      <ul className="divide-y divide-line">
-        {list.map((c, i) => (
-          <motion.li key={c.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}>
-            <button onClick={() => setId(c.id)} className="flex w-full items-center gap-4 py-4 text-left hover:text-tint">
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-[15px] font-medium">{c.title}</div>
-                <div className="truncate text-[13px] text-ink-2">{c.body}</div>
-              </div>
-              <span className="hidden text-[13px] text-ink-2 md:block">{AUDIENCE[c.audience]}{c.city !== "All cities" ? ` · ${c.city}` : ""}</span>
-              <span className="w-[120px] text-right text-[13px] text-ink-2">{c.status === "sent" ? `${c.opens}/${c.sent} opened` : date(c.sendAt)}</span>
-              <span className="w-[90px] text-right"><Status tone={TONE[c.status]}>{c.status[0].toUpperCase() + c.status.slice(1)}</Status></span>
-            </button>
-          </motion.li>
-        ))}
-      </ul>
+        actions={editable && <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setFresh(blank())}>New notification</Button>} />
+      <div className="card overflow-hidden">
+        <Tabs value={f} onChange={setF} tabs={[
+          { value: "all", label: "All", count: s.campaigns.length },
+          { value: "scheduled", label: "Scheduled", count: s.campaigns.filter((c) => c.status === "scheduled").length },
+          { value: "draft", label: "Drafts", count: s.campaigns.filter((c) => c.status === "draft").length },
+          { value: "sent", label: "Sent", count: s.campaigns.filter((c) => c.status === "sent").length },
+        ]} />
+        <table className="w-full text-[14px]">
+          <thead><tr><th className="th">Notification</th><th className="th hidden md:table-cell">Sent to</th><th className="th text-right">When</th><th className="th text-right">Status</th></tr></thead>
+          <tbody className="divide-y divide-[var(--color-edge)]">
+            {list.filter((c) => f === "all" || c.status === f).map((c) => (
+              <tr key={c.id} onClick={() => setId(c.id)} className="row">
+                <td className="td"><div className="font-medium">{c.title}</div><div className="max-w-[460px] truncate text-[13px] text-ink-2">{c.body}</div></td>
+                <td className="td hidden text-ink-2 md:table-cell">{AUDIENCE[c.audience]}{c.city !== "All cities" ? ` · ${c.city}` : ""}</td>
+                <td className="td text-right text-ink-2">{c.status === "sent" ? `${c.opens}/${c.sent} opened` : date(c.sendAt)}</td>
+                <td className="td text-right"><Status tone={TONE[c.status]}>{c.status[0].toUpperCase() + c.status.slice(1)}</Status></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <Composer campaign={fresh ?? s.campaigns.find((c) => c.id === id) ?? null} editable={editable} onClose={() => { setFresh(null); setId(null); }} />
     </div>
   );
@@ -63,15 +73,15 @@ function Composer({ campaign, editable, onClose }: { campaign: Campaign | null; 
     onClose();
   };
   return (
-    <Drawer open={!!campaign} onClose={onClose} eyebrow={sent ? "Sent" : draft.id ? "Edit notification" : "New notification"} title={draft.title || "Untitled"} width={620}
+    <Drawer open={!!campaign} onClose={onClose} eyebrow={sent ? "Sent" : draft.id ? "Edit notification" : "New notification"} title={draft.title || "Untitled"} width={780}
       footer={editable && !sent ? <>
         <div className="flex-1" />
         <Button onClick={() => commit("draft", "Saved as draft")}>Save draft</Button>
         <Button onClick={() => commit("scheduled", "Scheduled")} disabled={!draft.title}>Schedule</Button>
         <Button variant="primary" icon={<Send className="size-4" />} disabled={!draft.title} onClick={() => setSendNow(true)}>Send now</Button>
       </> : undefined}>
-      <fieldset disabled={!editable || sent} className="grid gap-8 md:grid-cols-[1fr_230px]">
-        <div className="space-y-4">
+      <fieldset disabled={!editable || sent} className="grid items-start gap-3 md:grid-cols-[minmax(0,1fr)_262px]">
+        <Card title="Message"><div className="space-y-4">
           <Field label="Title" hint={`${draft.title.length}/50`}><Input maxLength={50} value={draft.title} onChange={(e) => set({ title: e.target.value })} placeholder="Holiday drops are live" /></Field>
           <Field label="Message" hint={`${draft.body.length}/120`}><Textarea maxLength={120} value={draft.body} onChange={(e) => set({ body: e.target.value })} placeholder="One short sentence." /></Field>
           <div className="grid grid-cols-2 gap-4">
@@ -80,10 +90,10 @@ function Composer({ campaign, editable, onClose }: { campaign: Campaign | null; 
             <Field label="Opens"><Select value={draft.link} onChange={(link) => set({ link })} options={LINKS} /></Field>
             <Field label="Send on"><Input type="datetime-local" value={draft.sendAt.slice(0, 16)} onChange={(e) => set({ sendAt: new Date(e.target.value).toISOString() })} /></Field>
           </div>
-          <p className="text-[13px] text-ink-2">Reaches <span className="font-semibold text-ink">{reach}</span> {reach === 1 ? "member" : "members"}.</p>
-        </div>
-        <div>
-          <div className="label mb-3 text-center">Lock screen</div>
+          <p className="rounded-[10px] bg-subtle px-3 py-2 text-[13px] text-ink-2">Reaches <span className="font-semibold text-ink">{reach}</span> {reach === 1 ? "member" : "members"}.</p>
+        </div></Card>
+        <div className="card p-4">
+          <div className="mb-3 text-[13px] font-semibold">Lock screen</div>
           <div className="relative mx-auto h-[300px] w-[230px] overflow-hidden rounded-[30px] bg-cover bg-center px-3 pt-10 shadow-[0_0_0_7px_#1C1C1E]" style={{ backgroundImage: `url(${img("yacht")})` }}>
             <div className="text-center text-[44px] leading-none font-semibold tracking-[-0.03em] text-white/95">9:41</div>
             <motion.div key={draft.title + draft.body} initial={{ opacity: 0, y: -10, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 30 }}

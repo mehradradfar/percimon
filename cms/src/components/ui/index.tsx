@@ -102,9 +102,9 @@ export function Button({ variant = "secondary", size = "md", icon, className, ch
         size === "lg" && "h-11 px-6 text-[15px]",
         variant === "primary" && "bg-tint text-white hover:bg-[#7a2e19]",
         variant === "dark" && "bg-ink text-white hover:bg-black",
-        variant === "secondary" && "text-ink shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:shadow-[inset_0_0_0_1px_rgb(60_60_67/.4)]",
+        variant === "secondary" && "bg-surface text-ink shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:shadow-[inset_0_0_0_1px_rgb(60_60_67/.4)]",
         variant === "plain" && "px-2 text-tint hover:bg-tint-wash",
-        variant === "danger" && "text-red shadow-[inset_0_0_0_1px_rgb(192_57_43/.35)] hover:bg-red/5",
+        variant === "danger" && "bg-surface text-red shadow-[inset_0_0_0_1px_rgb(192_57_43/.35)] hover:bg-red/5",
         className,
       )}
     >
@@ -164,7 +164,7 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
 export function Segmented<T extends string>({ value, onChange, options, size = "md" }: { value: T; onChange: (v: T) => void; options: (T | { value: T; label: ReactNode })[]; size?: "sm" | "md" }) {
   const id = useId();
   return (
-    <div className={cx("inline-flex rounded-full p-[3px] shadow-[inset_0_0_0_1px_var(--color-line)]", size === "sm" ? "text-[12px]" : "text-[13px]")}>
+    <div className={cx("inline-flex rounded-full bg-surface p-[3px] shadow-[inset_0_0_0_1px_var(--color-line)]", size === "sm" ? "text-[12px]" : "text-[13px]")}>
       {options.map((o) => {
         const v = typeof o === "string" ? o : o.value;
         const on = v === value;
@@ -183,10 +183,15 @@ export type Tone = "green" | "orange" | "red" | "tint" | "gray" | "blue" | "gold
 const TONE: Record<Tone, string> = { green: "text-green", orange: "text-orange", red: "text-red", tint: "text-tint", gray: "text-ink-2", blue: "text-blue", gold: "text-gold" };
 const DOT: Record<Tone, string> = { green: "bg-green", orange: "bg-orange", red: "bg-red", tint: "bg-tint", gray: "bg-ink-3", blue: "bg-blue", gold: "bg-gold" };
 
-/** Status as a coloured dot and label: no filled pills. */
+const PILL: Record<Tone, string> = {
+  green: "bg-green/10 text-green", orange: "bg-orange/10 text-orange", red: "bg-red/10 text-red", tint: "bg-tint/10 text-tint",
+  gray: "bg-ink/[.06] text-ink-2", blue: "bg-blue/10 text-blue", gold: "bg-gold/12 text-[#7E5F28]",
+};
+
+/** Status as a soft tinted pill with a dot: readable at a glance in tables and boards. */
 export function Status({ tone, children, pulse }: { tone: Tone; children: ReactNode; pulse?: boolean }) {
   return (
-    <span className={cx("inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] font-medium", TONE[tone])}>
+    <span className={cx("inline-flex h-[22px] items-center gap-1.5 rounded-full px-2 text-[12px] font-medium whitespace-nowrap", PILL[tone])}>
       <span className="relative flex size-1.5">
         {pulse && <span className={cx("absolute inline-flex size-full animate-ping rounded-full opacity-60", DOT[tone])} />}
         <span className={cx("relative inline-flex size-1.5 rounded-full", DOT[tone])} />
@@ -205,11 +210,11 @@ export function Count({ n, tone = "tint" }: { n: number; tone?: "tint" | "gray" 
 
 export function PageHeader({ eyebrow, title, subtitle, actions }: { eyebrow?: string; title: string; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
-    <header className="mb-7 flex flex-wrap items-end justify-between gap-4 animate-rise">
-      <div>
-        {eyebrow && <div className="eyebrow mb-1.5">{eyebrow}</div>}
-        <h1 className="text-[30px] font-semibold leading-tight">{title}</h1>
-        {subtitle && <p className="mt-1 text-[14px] text-ink-2">{subtitle}</p>}
+    <header className="mb-6 flex flex-wrap items-end justify-between gap-4 animate-rise">
+      <div className="min-w-0">
+        {eyebrow && <div className="mb-1 text-[12px] font-medium text-ink-2">{eyebrow}</div>}
+        <h1 className="text-[26px] font-semibold leading-tight">{title}</h1>
+        {subtitle && <p className="mt-1 max-w-[720px] text-[14px] text-ink-2">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
     </header>
@@ -245,7 +250,7 @@ export function Search({ value, onChange, placeholder = "Search", className }: {
   return (
     <div className={cx("relative", className)}>
       <svg className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="field h-9 rounded-full pl-9" />
+      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="field h-9 rounded-[10px] pl-9" />
     </div>
   );
 }
@@ -314,6 +319,85 @@ export function ChipSelect<T extends string>({ value, onChange, options }: { val
         );
       })}
     </div>
+  );
+}
+
+/* ---------- surfaces ---------- */
+
+/** A white card on the canvas: the unit of grouping everywhere in the CMS. */
+export function Card({ title, description, action, children, footer, flush, className }: {
+  title?: ReactNode; description?: ReactNode; action?: ReactNode; children: ReactNode; footer?: ReactNode; flush?: boolean; className?: string;
+}) {
+  return (
+    <section className={cx("card animate-rise", className)}>
+      {(title || action) && (
+        <header className="flex items-start justify-between gap-3 px-5 pt-4 pb-3">
+          <div className="min-w-0">
+            {title && <h2 className="text-[15px] font-semibold tracking-[-0.01em]">{title}</h2>}
+            {description && <p className="mt-0.5 text-[13px] text-ink-2">{description}</p>}
+          </div>
+          {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
+        </header>
+      )}
+      <div className={cx(!flush && "px-5 pb-5", !flush && !title && !action && "pt-5")}>{children}</div>
+      {footer && <footer className="flex items-center justify-end gap-2 rounded-b-[14px] bg-subtle px-5 py-3 shadow-[inset_0_1px_0_var(--color-edge)]">{footer}</footer>}
+    </section>
+  );
+}
+
+/** Underline tabs with counts, for queues and table filters. */
+export function Tabs<T extends string>({ value, onChange, tabs, className, dense }: { value: T; onChange: (v: T) => void; tabs: { value: T; label: string; count?: number }[]; className?: string; dense?: boolean }) {
+  const id = useId();
+  return (
+    <div role="tablist" className={cx("no-scrollbar flex overflow-x-auto shadow-[inset_0_-1px_0_var(--color-edge)]", dense ? "gap-3.5 px-4" : "gap-5 px-5", className)}>
+      {tabs.map((t) => {
+        const on = t.value === value;
+        return (
+          <button key={t.value} role="tab" aria-selected={on} onClick={() => onChange(t.value)}
+            className={cx("relative flex h-10 shrink-0 items-center gap-1.5 text-[13px] font-medium transition-colors", on ? "text-ink" : "text-ink-2 hover:text-ink")}>
+            {t.label}
+            {t.count !== undefined && <span className={cx("tabular rounded-full px-1.5 text-[11px] leading-[18px]", on ? "bg-tint text-white" : "bg-ink/[.06] text-ink-2")}>{t.count}</span>}
+            {on && <motion.span layoutId={id} className="absolute inset-x-0 -bottom-px h-[2px] rounded-full bg-tint" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A number that matters, in its own card. Clickable when it leads somewhere. */
+export function StatCard({ label, value, sub, tone, onClick, icon }: { label: string; value: ReactNode; sub?: ReactNode; tone?: Tone; onClick?: () => void; icon?: ReactNode }) {
+  const C = onClick ? "button" : "div";
+  return (
+    <C onClick={onClick} className={cx("card block w-full p-5 text-left animate-rise", onClick && "transition-shadow hover:shadow-[var(--shadow-card-hover)]")}>
+      <div className="flex items-center justify-between text-[13px] font-medium text-ink-2">{label}{icon && <span className="text-ink-3">{icon}</span>}</div>
+      <div className="tabular mt-2 text-[28px] leading-none font-semibold tracking-[-0.03em]">{value}</div>
+      {sub && <div className={cx("mt-2 text-[12px]", tone ? TONE[tone] : "text-ink-2")}>{sub}</div>}
+    </C>
+  );
+}
+
+/** Settings layout: what it is on the left, the controls in a card on the right. */
+export function Annotated({ title, description, children }: { title: string; description?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="grid gap-4 py-6 md:grid-cols-[260px_1fr] md:gap-10 [&+&]:shadow-[inset_0_1px_0_var(--color-edge)]">
+      <div>
+        <h2 className="text-[15px] font-semibold">{title}</h2>
+        {description && <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{description}</p>}
+      </div>
+      <div className="card p-5">{children}</div>
+    </div>
+  );
+}
+
+/** Label / value rows inside a card. */
+export function Props({ rows }: { rows: [ReactNode, ReactNode][] }) {
+  return (
+    <dl className="divide-y divide-[var(--color-edge)] text-[14px]">
+      {rows.map(([k, v], i) => (
+        <div key={i} className="flex items-center justify-between gap-4 py-2.5 first:pt-0 last:pb-0"><dt className="text-ink-2">{k}</dt><dd className="min-w-0 truncate text-right font-medium">{v}</dd></div>
+      ))}
+    </dl>
   );
 }
 

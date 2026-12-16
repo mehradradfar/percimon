@@ -2,13 +2,13 @@
 
 import { img } from "@/lib/asset";
 import { AnimatePresence } from "motion/react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Plus, Watch } from "lucide-react";
 import { useCms, useRole } from "@/lib/data/store";
 import { useParam } from "@/lib/hooks";
-import { Button, Empty, Field, Input, PageHeader, Search, Segmented, Select, Switch, TagInput, Textarea } from "@/components/ui";
+import { Button, Empty, Field, Input, PageHeader, Search, Segmented, Select, Switch, TagInput, Tabs, Textarea } from "@/components/ui";
 import { Confirm, Drawer, ImagePicker } from "@/components/ui/sheet";
-import { AppPreview, CatalogCard, Group, SpecEditor, useDraft } from "@/components/catalog";
+import { AppPreview, CatalogCard, Group, SpecEditor, Toolbar, useDraft } from "@/components/catalog";
 import { canEdit } from "@/lib/access";
 import { eur, slug } from "@/lib/format";
 import { ACCESS_LABEL } from "@/lib/status";
@@ -31,21 +31,27 @@ export default function Products() {
     .filter((p) => cat === "All" || p.category === cat)
     .filter((p) => !q || `${p.name} ${p.brand}`.toLowerCase().includes(q.toLowerCase())), [products, status, cat, q]);
 
-  const selected = fresh ?? products.find((p) => p.id === id) ?? null;
   const newProduct = () => setFresh({ id: "", name: "", brand: "", category: "Watches", price: 0, images: [], tags: [], specs: [{ label: "Condition", value: "" }, { label: "Year", value: "" }, { label: "Delivery", value: "" }],
     blurb: "", status: "draft", access: "all", featured: false, stock: 1, updatedAt: new Date().toISOString() });
+  const [isNew, setNew] = useParam("new");
+  useEffect(() => { if (isNew === "1" && editable) { newProduct(); setNew(null); } }, [isNew]); // eslint-disable-line react-hooks/exhaustive-deps
+  const selected = fresh ?? products.find((p) => p.id === id) ?? null;
 
   return (
     <div>
       <PageHeader title="Products" subtitle={`${products.filter((p) => p.status === "published").length} live in the app · ${products.filter((p) => p.status === "draft").length} drafts`}
         actions={editable && <Button variant="primary" icon={<Plus className="size-4" />} onClick={newProduct}>New product</Button>} />
-      <div className="mb-7 flex flex-wrap items-center gap-3">
-        <Segmented size="sm" value={status} onChange={setStatus} options={[{ value: "all", label: "All" }, { value: "published", label: "Live" }, { value: "draft", label: "Drafts" }, { value: "hidden", label: "Hidden" }]} />
-        <Select label="Category" value={cat} onChange={setCat} options={["All", ...CATEGORIES]} className="w-[150px]" />
-        <Search value={q} onChange={setQ} placeholder="Search products" className="w-[240px]" />
-      </div>
+      <Toolbar tabs={<Tabs value={status} onChange={setStatus} tabs={[
+        { value: "all", label: "All", count: products.length },
+        { value: "published", label: "Live", count: products.filter((p) => p.status === "published").length },
+        { value: "draft", label: "Drafts", count: products.filter((p) => p.status === "draft").length },
+        { value: "hidden", label: "Hidden", count: products.filter((p) => p.status === "hidden").length },
+      ]} />}>
+        <Select label="Category" value={cat} onChange={setCat} options={[{ value: "All", label: "All categories" }, ...CATEGORIES.map((c) => ({ value: c, label: c }))]} className="w-[170px]" />
+        <Search value={q} onChange={setQ} placeholder="Search products" className="ml-auto w-[260px]" />
+      </Toolbar>
       {list.length ? (
-        <div className="grid grid-cols-2 gap-x-5 gap-y-7 md:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
           <AnimatePresence>
             {list.map((p, i) => (
               <CatalogCard key={p.id} index={i} image={p.images[0] ?? img("watch-steel")} eyebrow={p.brand} title={p.name} price={p.price ? eur(p.price) : "Price on request"}
@@ -79,8 +85,8 @@ function ProductEditor({ product, editable, onClose, onCreated }: { product: Pro
         <Button variant="primary" disabled={(!dirty && !isNew) || !draft.name.trim()} onClick={save}>{isNew ? "Add product" : "Save"}</Button>
       </> : <span className="text-[13px] text-ink-2">View only for your role</span>}>
       <fieldset disabled={!editable} className="min-w-0">
-        <div className="grid gap-8 md:grid-cols-[1fr_220px]">
-          <div>
+        <div className="grid items-start gap-3 md:grid-cols-[minmax(0,1fr)_250px]">
+          <div className="space-y-3">
             <Group title="Photos"><ImagePicker value={draft.images} onChange={(images) => set({ images })} /></Group>
             <Group title="Details">
               <div className="grid grid-cols-2 gap-4">
@@ -105,8 +111,8 @@ function ProductEditor({ product, editable, onClose, onCreated }: { product: Pro
               </div>
             </Group>
           </div>
-          <div className="md:sticky md:top-0 md:self-start">
-            <div className="label mb-3 text-center">In the app</div>
+          <div className="card p-4 md:sticky md:top-0">
+            <div className="mb-3 text-[13px] font-semibold">In the app</div>
             <AppPreview image={draft.images[0] ?? img("watch-steel")} eyebrow={draft.brand} title={draft.name} price={draft.price ? eur(draft.price) : "Price on request"}
               locked={draft.access === "all" ? undefined : draft.access === "black" ? "Black" : "Platinum"} />
           </div>
