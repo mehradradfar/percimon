@@ -1,0 +1,18 @@
+Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/runner/work/percimon/percimon/app/test/app_test.dart
+00:00 +0: membership new members have no plan until they join; joining sets the plan and a renewal date
+00:01 +1: membership a lower plan waits for renewal; spending never changes the plan
+00:03 +2: membership plans are ordered Gold < Platinum < Black
+00:03 +3: paying a quote moves the request to Paid
+00:05 +4: Elena replies to a message
+00:09 +5: plan card shows the yearly price and services
+00:09 +6: app starts on the splash and moves to Welcome on tap
+00:09 +7: All tests passed!

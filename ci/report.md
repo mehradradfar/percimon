@@ -1,0 +1,10 @@
+# Flutter CI report
+
+Commit: 9af6f6b1b9232a34c140d829b9177e40c2a6a2cc
+
+Flutter 3.50.3 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision 493b58a7f9 (6 days ago) • 2026-12-10 11:52:49 -0800
+Engine • hash c2f14115add05f48beb96e5b5fbd13086b6e8dd7 (revision 9512202666) (6 days ago) • 2026-12-10 00:27:21.000Z
+Tools • Dart 3.14.3 • DevTools 2.61.0
+
+analyze exit 0, test exit 0, web build exit 0
