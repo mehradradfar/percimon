@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/services.dart';
 
 /// Persimon colour tokens: the same values as the prototype (v2.3) and the CMS.
 abstract final class P {
@@ -79,3 +80,21 @@ final persimonTheme = CupertinoThemeData(
     tabLabelTextStyle: T.caption.copyWith(fontSize: 10, fontWeight: FontWeight.w500),
   ),
 );
+
+/// Android paints a frosted strip behind its navigation bar unless the app says
+/// not to. Persimon runs edge to edge: the page shows under the system bar.
+abstract final class SystemBars {
+  static const clear = SystemUiOverlayStyle(
+    statusBarColor: Color(0x00000000),
+    systemStatusBarContrastEnforced: false,
+    systemNavigationBarColor: Color(0x00000000),
+    systemNavigationBarDividerColor: Color(0x00000000),
+    systemNavigationBarContrastEnforced: false,
+  );
+
+  /// Light pages: dark navigation buttons and gesture handle.
+  static final light = clear.copyWith(systemNavigationBarIconBrightness: Brightness.dark);
+
+  /// Over a dark photo (welcome): light navigation buttons and gesture handle.
+  static final onPhoto = clear.copyWith(systemNavigationBarIconBrightness: Brightness.light);
+}

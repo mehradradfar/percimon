@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -70,6 +71,9 @@ class PersimonApp extends ConsumerWidget {
         debugShowCheckedModeBanner: false,
         theme: persimonTheme,
         routerConfig: ref.watch(routerProvider),
-        builder: (context, child) => Stack(children: [?child, const IslandOverlay()]),
+        builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemBars.light,
+          child: Stack(children: [?child, const IslandOverlay()]),
+        ),
       );
 }

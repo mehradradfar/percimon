@@ -109,7 +109,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> with SingleTicker
     final pad = MediaQuery.paddingOf(context);
     final apple = defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.macOS;
     Widget step(int i, Widget child) => Reveal(delay: Duration(milliseconds: 250 + i * 90), offset: 18, child: child);
-    return CupertinoPageScaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemBars.onPhoto,
+      child: CupertinoPageScaffold(
       backgroundColor: P.ink,
       child: Stack(fit: StackFit.expand, children: [
         AnimatedBuilder(
@@ -145,6 +147,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> with SingleTicker
           ]),
         ),
       ]),
+      ),
     );
   }
 }
